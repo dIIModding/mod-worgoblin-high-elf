@@ -142,3 +142,9 @@ INSERT IGNORE INTO `playercreateinfo` VALUES
 (13, 8, 0, 12, -8949.95, -132.493, 83.5312, 0), -- High Elf Mage
 (13, 9, 0, 12, -8949.95, -132.493, 83.5312, 0), -- High Elf Warlock
 (13, 11, 0, 12, -8949.95, -132.493, 83.5312, 0); -- High Elf Druid (ARAC)
+
+
+/* Maghar playable race 14: use Orc/Durotar starting locations for every supported class. */
+INSERT IGNORE INTO `playercreateinfo` (`race`,`class`,`map`,`zone`,`position_x`,`position_y`,`position_z`,`orientation`)
+SELECT 14, `class`, `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation`
+FROM `playercreateinfo` WHERE `race` = 2;

@@ -1,33 +1,210 @@
 #include "worgoblin_loader.h"
 #include "Chat.h"
+#include "Config.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellScript.h"
-#include "Config.h"
 
-enum Spells
+namespace
 {
-    BEST_DEALS_ANYWHERE = 69044,
+    constexpr uint8 RACE_WORGEN_CUSTOM = 12;
+
+    constexpr uint32 SPELL_BEST_DEALS_ANYWHERE = 69044;
+    constexpr uint32 SPELL_DARKFLIGHT = 68992;
+    constexpr uint32 SPELL_TWO_FORMS_MALE = 68996;
+    constexpr uint32 SPELL_TWO_FORMS_FEMALE = 68995;
+    constexpr uint32 SPELL_HUMAN_FORM_MALE = 68994;
+    constexpr uint32 SPELL_HUMAN_FORM_FEMALE = 110020;
+
+    constexpr uint32 SPELL_APPRENTICE_RIDING = 33388;
+    constexpr uint32 SPELL_JOURNEYMAN_RIDING = 33391;
+    constexpr uint32 SPELL_RUNNING_WILD_MALE_60 = 87840;
+    constexpr uint32 SPELL_RUNNING_WILD_FEMALE_60 = 87841;
+    constexpr uint32 SPELL_RUNNING_WILD_MALE_100 = 110010;
+    constexpr uint32 SPELL_RUNNING_WILD_FEMALE_100 = 110011;
+
+    bool TwoFormsEnabled()
+    {
+        return sConfigMgr->GetOption<bool>("Worgen.TwoForms.Enable", true);
+    }
+
+    bool IsWorgen(Player const* player)
+    {
+        return player && player->getRace() == RACE_WORGEN_CUSTOM;
+    }
+
+    void RemoveKnownSpell(Player* player, uint32 spellId)
+    {
+        if (player->HasSpell(spellId))
+            player->removeSpell(spellId, SPEC_MASK_ALL, false);
+    }
+
+    uint32 GenderedTwoForms(Player const* player)
+    {
+        return player->getGender() == GENDER_FEMALE ? SPELL_TWO_FORMS_FEMALE : SPELL_TWO_FORMS_MALE;
+    }
+
+    void RemoveHumanForm(Player* player)
+    {
+        player->RemoveAurasDueToSpell(SPELL_TWO_FORMS_MALE);
+        player->RemoveAurasDueToSpell(SPELL_TWO_FORMS_FEMALE);
+        player->RemoveAurasDueToSpell(SPELL_HUMAN_FORM_MALE);
+        player->RemoveAurasDueToSpell(SPELL_HUMAN_FORM_FEMALE);
+        player->DeMorph();
+    }
+
+    void SyncRunningWild(Player* player)
+    {
+        if (!IsWorgen(player))
+            return;
+
+        RemoveKnownSpell(player, SPELL_RUNNING_WILD_MALE_60);
+        RemoveKnownSpell(player, SPELL_RUNNING_WILD_FEMALE_60);
+        RemoveKnownSpell(player, SPELL_RUNNING_WILD_MALE_100);
+        RemoveKnownSpell(player, SPELL_RUNNING_WILD_FEMALE_100);
+
+        bool female = player->getGender() == GENDER_FEMALE;
+        if (player->HasSpell(SPELL_JOURNEYMAN_RIDING))
+            player->learnSpell(female ? SPELL_RUNNING_WILD_FEMALE_100 : SPELL_RUNNING_WILD_MALE_100, false);
+        else if (player->HasSpell(SPELL_APPRENTICE_RIDING))
+            player->learnSpell(female ? SPELL_RUNNING_WILD_FEMALE_60 : SPELL_RUNNING_WILD_MALE_60, false);
+    }
+
+    void SyncWorgenSpells(Player* player)
+    {
+        if (!IsWorgen(player))
+            return;
+
+        if (TwoFormsEnabled())
+        {
+            uint32 wanted = GenderedTwoForms(player);
+            uint32 wrong = wanted == SPELL_TWO_FORMS_MALE ? SPELL_TWO_FORMS_FEMALE : SPELL_TWO_FORMS_MALE;
+            RemoveKnownSpell(player, wrong);
+            if (!player->HasSpell(wanted))
+                player->learnSpell(wanted, false);
+        }
+        else
+        {
+            RemoveKnownSpell(player, SPELL_TWO_FORMS_MALE);
+            RemoveKnownSpell(player, SPELL_TWO_FORMS_FEMALE);
+            RemoveHumanForm(player);
+        }
+
+        SyncRunningWild(player);
+    }
+
+    bool IsStandardRaceClass(uint8 race, uint8 cls)
+    {
+        switch (race)
+        {
+            case 1:  return cls == 1 || cls == 2 || cls == 4 || cls == 5 || cls == 6 || cls == 8 || cls == 9;       // Human
+            case 2:  return cls == 1 || cls == 3 || cls == 4 || cls == 6 || cls == 7 || cls == 9;                   // Orc
+            case 3:  return cls == 1 || cls == 2 || cls == 3 || cls == 4 || cls == 5 || cls == 6;                   // Dwarf
+            case 4:  return cls == 1 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 11;                  // Night Elf
+            case 5:  return cls == 1 || cls == 4 || cls == 5 || cls == 6 || cls == 8 || cls == 9;                   // Undead
+            case 6:  return cls == 1 || cls == 3 || cls == 6 || cls == 7 || cls == 11;                              // Tauren
+            case 7:  return cls == 1 || cls == 4 || cls == 6 || cls == 8 || cls == 9;                               // Gnome
+            case 8:  return cls == 1 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 7 || cls == 8;       // Troll
+            case 9:  return cls == 1 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 7 || cls == 8 || cls == 9; // Goblin
+            case 10: return cls == 2 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 8 || cls == 9;       // Blood Elf
+            case 11: return cls == 1 || cls == 2 || cls == 3 || cls == 5 || cls == 6 || cls == 7 || cls == 8;       // Draenei
+            case 12: return cls == 1 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 8 || cls == 9 || cls == 11; // Worgen
+            case 13: return cls == 1 || cls == 2 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 8 || cls == 9;   // High Elf
+            case 14: return cls == 1 || cls == 3 || cls == 4 || cls == 6 || cls == 7 || cls == 9;                   // Mag'har (Orc class set)
+            default: return false;
+        }
+    }
+}
+
+class worgoblin_account : public AccountScript
+{
+public:
+    worgoblin_account() : AccountScript("worgoblin_account") { }
+
+    bool CanAccountCreateCharacter(uint32 /*accountId*/, uint8 charRace, uint8 charClass) override
+    {
+        if (sConfigMgr->GetOption<bool>("ARAC.Enable", false))
+            return charRace >= 1 && charRace <= 14 && charClass >= 1 && charClass <= 11 && charClass != 10;
+
+        return IsStandardRaceClass(charRace, charClass);
+    }
 };
 
-class worgoblin : public PlayerScript {
-
+class worgoblin : public PlayerScript
+{
 public:
     worgoblin() : PlayerScript("worgoblin") { }
 
     void OnPlayerLogin(Player* player) override
     {
-        if (sConfigMgr->GetOption<bool>("Announce.enable", true))
-            ChatHandler(player->GetSession()).SendSysMessage("This server is running the Worgoblin and High Elf modules.");
+        if (sConfigMgr->GetOption<bool>("Announce.Enable", true))
+            ChatHandler(player->GetSession()).SendSysMessage("This server is running the Worgoblin, High Elf and Mag'har module.");
+
+        SyncWorgenSpells(player);
+    }
+
+    void OnPlayerCreate(Player* player) override
+    {
+        SyncWorgenSpells(player);
+    }
+
+    void OnPlayerLearnSpell(Player* player, uint32 spellId) override
+    {
+        if (!IsWorgen(player))
+            return;
+
+        if (spellId == SPELL_APPRENTICE_RIDING || spellId == SPELL_JOURNEYMAN_RIDING)
+            SyncRunningWild(player);
+    }
+
+    void OnPlayerForgotSpell(Player* player, uint32 spellId) override
+    {
+        if (!IsWorgen(player))
+            return;
+
+        if (spellId == SPELL_APPRENTICE_RIDING || spellId == SPELL_JOURNEYMAN_RIDING)
+            SyncRunningWild(player);
+    }
+
+    void OnPlayerResurrect(Player* player, float /*restorePercent*/, bool /*applySickness*/) override
+    {
+        if (TwoFormsEnabled() && IsWorgen(player))
+            RemoveHumanForm(player);
+    }
+
+    void OnPlayerEnterCombat(Player* player, Unit* /*enemy*/) override
+    {
+        if (TwoFormsEnabled() && sConfigMgr->GetOption<bool>("Worgen.TwoForms.CombatForceWorgen", true) && IsWorgen(player))
+            RemoveHumanForm(player);
+    }
+
+    void OnPlayerSpellCast(Player* player, Spell* spell, bool /*skipCheck*/) override
+    {
+        if (!TwoFormsEnabled() || !IsWorgen(player) || !spell)
+            return;
+
+        // Darkflight is a Worgen combat racial: always expose the Worgen form.
+        if (spell->GetSpellInfo()->Id == SPELL_DARKFLIGHT)
+            RemoveHumanForm(player);
+    }
+
+    bool OnPlayerCanFlyInZone(Player* /*player*/, uint32 mapId, uint32 /*zoneId*/, SpellInfo const* /*bySpell*/) override
+    {
+        if (sConfigMgr->GetOption<bool>("FlyAnywhere.Enable", false))
+            return true;
+
+        // Stock WotLK: outdoor flying belongs to Outland (530) and Northrend (571).
+        // Normal core checks still run afterwards (Cold Weather Flying, no-fly zones, etc.).
+        return mapId == 530 || mapId == 571;
     }
 
     void OnPlayerGetReputationPriceDiscount(Player const* player, FactionTemplateEntry const* factionTemplate, float& discount) override
     {
         if (!factionTemplate || !factionTemplate->faction)
             return;
-
-        if (player->HasSpell(BEST_DEALS_ANYWHERE))
-            discount *= 0.8;
+        if (player->HasSpell(SPELL_BEST_DEALS_ANYWHERE))
+            discount *= 0.8f;
     }
 };
 
@@ -38,9 +215,9 @@ class spell_rocket_barrage : public SpellScript
     void HandleDamage(SpellEffIndex /*effIndex*/)
     {
         Unit* caster = GetCaster();
-        int32 basePoints = 0 + caster->GetLevel() * 2;
-        basePoints += caster->SpellBaseDamageBonusDone(GetSpellInfo()->GetSchoolMask()) * 0.429; //BM=0.429 here, don't ask me how.
-        basePoints += caster->GetTotalAttackPowerValue(caster->getClass() != CLASS_HUNTER ? BASE_ATTACK : RANGED_ATTACK) * 0.25; // 0.25=BonusCoefficient, hardcoding it here
+        int32 basePoints = caster->GetLevel() * 2;
+        basePoints += caster->SpellBaseDamageBonusDone(GetSpellInfo()->GetSchoolMask()) * 0.429;
+        basePoints += caster->GetTotalAttackPowerValue(caster->getClass() != CLASS_HUNTER ? BASE_ATTACK : RANGED_ATTACK) * 0.25;
         SetEffectValue(basePoints);
     }
 
@@ -52,6 +229,7 @@ class spell_rocket_barrage : public SpellScript
 
 void Add_Worgoblin()
 {
+    new worgoblin_account();
     new worgoblin();
     RegisterSpellScript(spell_rocket_barrage);
 }

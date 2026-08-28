@@ -13,3 +13,8 @@ WHERE src.Race = 10
   AND NOT EXISTS (
     SELECT 1 FROM player_race_stats WHERE Race = 13
   ); -- -3,2,0,3,-2 as of 2026
+
+/* Maghar copy Orc starting stats. */
+DELETE FROM `player_race_stats` WHERE `Race` = 14;
+INSERT INTO `player_race_stats` (`Race`,`Strength`,`Agility`,`Stamina`,`Intellect`,`Spirit`)
+SELECT 14, `Strength`,`Agility`,`Stamina`,`Intellect`,`Spirit` FROM `player_race_stats` WHERE `Race` = 2 LIMIT 1;

@@ -1,7 +1,8 @@
 DELETE FROM `chrraces_dbc` WHERE `ID` IN (
 	9, -- Delete existing race 9 (if any)
 	12, -- Delete existing race 12 (if any)
-	13 -- Delete existing race 13 (if any)
+	13, -- Delete existing race 13 (if any)
+	14 -- Delete existing race 14 (Maghar)
 );
 INSERT INTO `chrraces_dbc` (
 	`ID`, -- Primary key (referenced by many DBCs and tables)
@@ -283,4 +284,74 @@ INSERT INTO `chrraces_dbc` (
 	'EARRINGS', -- FacialHairCustomization_2
 	'NORMAL', -- HairCustomization
 	0 -- Required_Expansion
+), (
+	14,
+	12,
+	2,
+	4141,
+	51,
+	52,
+	'Mo',
+	1,
+	7,
+	15007,
+	1096,
+	'Maghar',
+	21,
+	1,
+	'Mag''har Orc',
+	NULL,
+	'마가르 오크',
+	'Orc Mag''har',
+	'Mag''har-Orc',
+	NULL,
+	'嗎咖兽人',
+	NULL,
+	NULL,
+	'Orco Mag''har',
+	'Tábido',
+	'Орк Маг''хар',
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	16712190,
+	NULL,
+	NULL,
+	NULL,
+	'Orque Mag''hare',
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	'Orco Mag''har',
+	'Orco Mag''har',
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	16712172,
+	NULL,
+	NULL,
+	NULL,
+	'Orc Mag''har',
+	'Mag''har-Orc',
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	'Orco Mag''har',
+	'Orco Mag''har',
+	'Орк Маг''хар',
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	16712172,
+	'NORMAL',
+	'PIERCINGS',
+	'NORMAL',
+	0
 );

@@ -114,3 +114,15 @@ And with that, you are all done!
 * ChromWolf for the updated [ARAC]([url](https://github.com/ChromWolf/mod-arac-updated)) module
 * gitdalisar for the [Faction Free]([url](https://github.com/gitdalisar/mod-Faction-Free)) module (which I may or may not implement in the future)
 * Several people who helped on Discord
+
+
+## Maghar Orc support
+This fork includes Race 14 (Maghar Orc) as a fully wired playable race. Maghar inherits Orc class/start-zone, weapon, armor, language and item/quest eligibility, while using its own racial skill line (792) and racial spells 110001-110004. CharBaseInfo and server-side race/skill DBC overrides are synchronized for RaceMask 8192.
+
+## Baercraft maintained release
+
+This fork completes Mag'har Race 14 support, updates the custom-race Core patch, adds optional Playerbots integration, and implements Worgen Two Forms/Running Wild support in C++. Runtime defaults keep ARAC and Fly Anywhere disabled.
+
+`patch-A.MPQ` is the maintained client source. The original upstream `data/Optional/patch-J.MPQ` is kept byte-for-byte unchanged. ARAC requires the optional patch-A CharBaseInfo overlay because the client race/class matrix cannot be changed by server config alone. Fly Anywhere is config-gated server-side while patch-A carries the fly-capable AreaTable.
+
+See `FINAL-INSTALL.md`, `CLIENT-PROFILES.md`, and `RELEASE-NOTES-BAERCRAFT.md` before building.

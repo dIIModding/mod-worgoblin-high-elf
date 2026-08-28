@@ -1,15 +1,6 @@
-/* Learn Running Wild when learning Riding */
-REPLACE INTO `spell_ranks` (
-    `entry`, -- The ID of the spell learned first
-    `SpellID`, -- The spell learned afterwards
-    `Active` -- Whether the spell is shown in the spell book.
-) VALUES
-(
-    87840, -- Entry: Running Wild (male, 60%)
-    33388, -- Spell ID: Apprentice Riding
-    1 -- Active: Yes
-), (
-    87841, -- Entry: Running Wild (female, 60%)
-    33388, -- Spell ID: Apprentice Riding
-    1 -- Active: Yes
-);
+-- Running Wild is synchronized by src/Worgoblin.cpp because the correct
+-- spell is gender- and riding-rank-dependent. Remove legacy data-driven
+-- links that could teach the wrong gender variant or recurse while learning.
+DELETE FROM `spell_learn_spell`
+WHERE `entry` IN (87840, 87841, 110010, 110011)
+   OR `SpellID` IN (87840, 87841, 110010, 110011);

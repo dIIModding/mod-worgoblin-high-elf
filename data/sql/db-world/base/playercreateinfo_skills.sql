@@ -105,3 +105,7 @@ INSERT IGNORE INTO `playercreateinfo_skills` (`raceMask`, `classMask`, `skill`, 
 (256, 0, 790, 0, 'Goblin - Racial'),
 (2048, 0, 789, 0, 'Worgen - Racial'),
 (4096, 0, 791, 0, 'High Elf - Racial');
+
+/* Maghar: inherit Orc skill eligibility (weapons, armor, Orcish, class skill lines). */
+UPDATE `playercreateinfo_skills` SET `racemask` = `racemask` | 8192 WHERE (`racemask` & 2) <> 0;
+INSERT IGNORE INTO `playercreateinfo_skills` (`racemask`,`classMask`,`skill`,`rank`,`comment`) VALUES (8192,0,792,0,'Maghar - Racial');

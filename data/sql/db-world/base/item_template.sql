@@ -211,3 +211,6 @@ UPDATE item_template SET allowablerace = 7245 WHERE entry = 49044;/*name: Swift 
 UPDATE item_template SET allowablerace = 7245 WHERE entry = 49096;/*name: Crusader's White Warhorse, old mask: 1101*/
 UPDATE item_template SET allowablerace = 7245 WHERE entry = 49289;/*name: Little White Stallion Bridle, old mask: 1101*/
 UPDATE item_template SET allowablerace = 7245 WHERE entry = 51377;/*name: Medallion of the Alliance, old mask: 1101*/
+
+-- Maghar inherit Orc race restrictions
+UPDATE `item_template` SET `allowablerace` = `allowablerace` | 8192 WHERE (`allowablerace` & 2) <> 0 AND `allowablerace` > 0;
