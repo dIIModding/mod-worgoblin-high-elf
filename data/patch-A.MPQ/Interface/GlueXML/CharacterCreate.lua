@@ -1,5 +1,5 @@
 CHARACTER_FACING_INCREMENT = 2;
-MAX_RACES = 20;
+MAX_RACES = 14;
 
 
 -- Baercraft custom-race localization.
@@ -208,55 +208,6 @@ RACE_INFO_MAGHAR_FEMALE = RACE_INFO_MAGHAR;
 RACE_INFO_HIGHELF_FEMALE = RACE_INFO_HIGHELF;
 RACE_INFO_GOBLIN_FEMALE = RACE_INFO_GOBLIN;
 RACE_INFO_WORGEN_FEMALE = RACE_INFO_WORGEN;
-
--- Baercraft Expansion: six additional playable races (Race IDs 25-30).
--- IDs 15-24 are intentionally not reused because the supplied ChrRaces.dbc already
--- contains NPC race records in that range.
-local extraRaceText = {
-    enUS = {
-        TAUNKA = "The taunka are hardy relatives of the tauren who endured the frozen wastes of Northrend for generations. Pragmatic and fiercely loyal, they bend the elements through force of will and now stand beside the Horde.",
-        BROKEN = "Scarred by the corruption of Outland, the Broken lost much of their former draenei grace but never their resolve. Survivors, scouts and mystics, they have reclaimed their purpose and fight beside the Alliance.",
-        FORESTTROLL = "The forest trolls are ancient guardians of the deep woodlands, renowned for their strength, regeneration and mastery of the hunt. Those who choose a new path bring their savage traditions to the Horde.",
-        DARKIRON = "Forged in the depths of Blackrock Mountain, the Dark Iron dwarves are masters of flame, steel and subterranean warfare. Their hard-won alliance with their Bronzebeard kin gives the Alliance formidable new strength.",
-        DARKTROLL = "Rare and secretive, the dark trolls thrive beneath moonlit forests and forgotten ruins. Their hunters combine troll ferocity with an uncanny affinity for shadow and the wilds.",
-        FROSTBORN = "The Frostborn are dwarves of the frozen north, tempered by ice, mountain and ancient titan heritage. Stoic and unyielding, they bring the strength of the storm to the Alliance."
-    },
-    deDE = {
-        TAUNKA = "Die Taunka sind zähe Verwandte der Tauren, die seit Generationen in den eisigen Weiten Nordends überleben. Pragmatisch und unbeirrbar zwingen sie selbst die Elemente ihrem Willen auf und stehen nun an der Seite der Horde.",
-        BROKEN = "Von der Verderbnis der Scherbenwelt gezeichnet, verloren die Zerschlagenen viel von der einstigen Anmut der Draenei, niemals jedoch ihren Willen. Als Überlebende, Späher und Mystiker kämpfen sie erneut mit der Allianz.",
-        FORESTTROLL = "Die Waldtrolle sind uralte Wächter tiefer Wälder und berühmt für ihre Kraft, Regeneration und Jagdkunst. Jene, die einen neuen Weg gewählt haben, bringen ihre wilden Traditionen in die Horde ein.",
-        DARKIRON = "In den Tiefen des Schwarzfels geschmiedet, beherrschen die Dunkeleisenzwerge Feuer, Stahl und den Kampf unter Tage. Ihr hart errungenes Bündnis mit ihren Zwergenbrüdern verleiht der Allianz neue Stärke.",
-        DARKTROLL = "Selten und geheimnisvoll leben die Dunkeltrolle in mondbeschienenen Wäldern und vergessenen Ruinen. Ihre Jäger verbinden die Wildheit der Trolle mit einer unheimlichen Nähe zu Schatten und Natur.",
-        FROSTBORN = "Die Frostgeborenen sind Zwerge des eisigen Nordens, gehärtet durch Frost, Berge und das uralte Erbe der Titanen. Stoisch und unbeugsam bringen sie die Kraft des Sturms in die Allianz."
-    }
-}
-local extra = extraRaceText[GetLocale()] or extraRaceText.enUS
-for key, text in pairs(extra) do
-    _G["RACE_INFO_"..key] = text
-    _G["RACE_INFO_"..key.."_FEMALE"] = text
-end
-
--- Character-create racial summaries. Runtime abilities intentionally inherit the
--- proven base-race mechanics in this first expansion build.
-ABILITY_INFO_TAUNKA1 = "- War Stomp: stuns nearby enemies."
-ABILITY_INFO_TAUNKA2 = "- Increased base health and Nature resistance."
-ABILITY_INFO_TAUNKA3 = "- Skilled herbalist, hardened by the northern wilds."
-ABILITY_INFO_BROKEN1 = "- Gift of the Naaru: heals a friendly target over time."
-ABILITY_INFO_BROKEN2 = "- Heroic Presence improves chance to hit."
-ABILITY_INFO_BROKEN3 = "- Natural resistance and jewelcrafting tradition."
-ABILITY_INFO_FORESTTROLL1 = "- Berserking increases attack and casting speed."
-ABILITY_INFO_FORESTTROLL2 = "- Rapid regeneration and increased damage against beasts."
-ABILITY_INFO_FORESTTROLL3 = "- Skilled with bows and throwing weapons."
-ABILITY_INFO_DARKIRON1 = "- Stoneform removes harmful effects and hardens the body."
-ABILITY_INFO_DARKIRON2 = "- Frost resistance and gun specialization."
-ABILITY_INFO_DARKIRON3 = "- Treasure finding and dwarven weapon expertise."
-ABILITY_INFO_DARKTROLL1 = "- Berserking increases attack and casting speed."
-ABILITY_INFO_DARKTROLL2 = "- Rapid regeneration and increased damage against beasts."
-ABILITY_INFO_DARKTROLL3 = "- Skilled with bows and throwing weapons."
-ABILITY_INFO_FROSTBORN1 = "- Stoneform removes harmful effects and hardens the body."
-ABILITY_INFO_FROSTBORN2 = "- Frost resistance and gun specialization."
-ABILITY_INFO_FROSTBORN3 = "- Treasure finding and dwarven weapon expertise."
-
 MAX_CLASSES_PER_RACE = 10;
 NUM_CHAR_CUSTOMIZATIONS = 5;
 MIN_CHAR_NAME_LENGTH = 2;
@@ -314,12 +265,6 @@ RACE_ICON_TCOORDS = {
     ["HIGHELF_FEMALE"]    = {0.750, 0.875, 0.5, 0.75},
 	["MAGHAR_MALE"]        = {0.750, 0.875, 0.25, 0.5},
     ["MAGHAR_FEMALE"]    = {0.750, 0.875, 0.75, 1.0},
-    ["TAUNKA_MALE"] = {0, 0.125, 0.25, 0.5}, ["TAUNKA_FEMALE"] = {0, 0.125, 0.75, 1.0},
-    ["BROKEN_MALE"] = {0.5, 0.625, 0, 0.25}, ["BROKEN_FEMALE"] = {0.5, 0.625, 0.5, 0.75},
-    ["FORESTTROLL_MALE"] = {0.25, 0.375, 0.25, 0.5}, ["FORESTTROLL_FEMALE"] = {0.25, 0.375, 0.75, 1.0},
-    ["DARKIRON_MALE"] = {0.125, 0.25, 0, 0.25}, ["DARKIRON_FEMALE"] = {0.125, 0.25, 0.5, 0.75},
-    ["DARKTROLL_MALE"] = {0.25, 0.375, 0.25, 0.5}, ["DARKTROLL_FEMALE"] = {0.25, 0.375, 0.75, 1.0},
-    ["FROSTBORN_MALE"] = {0.125, 0.25, 0, 0.25}, ["FROSTBORN_FEMALE"] = {0.125, 0.25, 0.5, 0.75},
 };
 CLASS_ICON_TCOORDS = {
 	["WARRIOR"]	= {0, 0.25, 0, 0.25},

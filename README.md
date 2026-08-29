@@ -153,9 +153,3 @@ Invalid style/race/gender combinations are rejected. See `BARBERSHOP-COMPATIBILI
 
 ## Optional Starter Guild compatibility
 For AzerothCore `mod-starter-guild`, an optional patch is included at `integration/mod-starter-guild-custom-races.patch`. It uses the core race-to-team mapping and repairs stale first-login guild-field state only when no real membership exists.
-
-## Six-race expansion build
-
-The extended build also includes **Taunka, Broken, Forest Troll, Dark Iron Dwarf, Dark Troll and Frostborn**. They use Race IDs **25-30** so the pre-existing NPC race records in the client DBC range 15-24 remain untouched. See `SIX-RACES.md` for the mapping and build notes.
-
-![Baercraft custom races overview](docs/custom-races-overview.png)
