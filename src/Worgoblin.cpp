@@ -1,7 +1,9 @@
 #include "worgoblin_loader.h"
 #include "Chat.h"
 #include "Config.h"
+#include "DBCStores.h"
 #include "Player.h"
+#include "ReputationMgr.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellScript.h"
@@ -9,6 +11,7 @@
 namespace
 {
     constexpr uint8 RACE_WORGEN_CUSTOM = 12;
+    constexpr uint8 RACE_HIGH_ELF_CUSTOM = 13;
     constexpr uint8 RACE_MAGHAR_CUSTOM = 14;
 
     constexpr uint32 SPELL_BEST_DEALS_ANYWHERE = 69044;
@@ -61,6 +64,48 @@ namespace
         for (uint32 spellId : magharRacials)
             if (!player->HasSpell(spellId))
                 player->learnSpell(spellId, false);
+    }
+
+    void SyncInheritedReputationVisibility(Player* player)
+    {
+        // Mag'har inherits Orc reputation; High Elf inherits Night Elf reputation.
+        // Faction.dbc carries the actual inherited RaceMasks. This refresh also repairs
+        // already-created custom-race characters whose reputation pane was initialized
+        // before those masks were installed.
+        if (!player || (player->getRace() != RACE_MAGHAR_CUSTOM && player->getRace() != RACE_HIGH_ELF_CUSTOM))
+            return;
+
+        ReputationMgr& reputationMgr = player->GetReputationMgr();
+        uint32 raceMask = player->getRaceMask();
+        uint32 classMask = player->getClassMask();
+        bool shouldRefresh = false;
+
+        for (uint32 i = 1; i < sFactionStore.GetNumRows(); ++i)
+        {
+            FactionEntry const* factionEntry = sFactionStore.LookupEntry(i);
+            if (!factionEntry || factionEntry->reputationListID < 0)
+                continue;
+
+            for (uint8 slot = 0; slot < 4; ++slot)
+            {
+                bool raceMatches = (factionEntry->BaseRepRaceMask[slot] & raceMask) ||
+                    (factionEntry->BaseRepRaceMask[slot] == 0 && factionEntry->BaseRepClassMask[slot] != 0);
+                bool classMatches = (factionEntry->BaseRepClassMask[slot] & classMask) ||
+                    factionEntry->BaseRepClassMask[slot] == 0;
+
+                if (raceMatches && classMatches && (factionEntry->ReputationFlags[slot] & FACTION_FLAG_VISIBLE))
+                {
+                    reputationMgr.SetVisible(factionEntry);
+                    shouldRefresh = true;
+                    break;
+                }
+            }
+        }
+
+        // Existing Mag'har characters created before the RaceMask fix can have an empty
+        // reputation pane. Re-send the initialized faction state after repairing visibility.
+        if (shouldRefresh)
+            reputationMgr.SendInitialReputations();
     }
 
     void RemoveKnownSpell(Player* player, uint32 spellId)
@@ -172,6 +217,7 @@ public:
 
         SyncWorgenSpells(player);
         SyncMagharRacials(player);
+        SyncInheritedReputationVisibility(player);
     }
 
     void OnPlayerCreate(Player* player) override

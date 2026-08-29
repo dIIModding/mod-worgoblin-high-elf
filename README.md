@@ -124,3 +124,19 @@ See `FINAL-INSTALL.md`, `CLIENT-PROFILES.md`, and `RELEASE-NOTES-BAERCRAFT.md` b
 ### AzerothCore spell_learn_spell compatibility
 
 Current AzerothCore does not include `spell_learn_spell` in the standard world database schema. The legacy Worgoblin SQL for that table is therefore not imported. Worgen Running Wild synchronization is handled in `src/Worgoblin.cpp`.
+
+
+## Supported client locales
+
+The maintained custom-race client text and custom DBC locale fields include:
+
+- `enUS` - English
+- `deDE` - German
+- `frFR` - French
+- `esES` - Spanish (Spain)
+- `esMX` - Spanish (Mexico)
+- `ruRU` - Russian
+- `zhCN` - Simplified Chinese
+- `zhTW` - Traditional Chinese / Taiwan
+
+The correct WoW locale codes are `zhCN` and `zhTW` (not `chCN` or `cnTW`).

@@ -66,3 +66,44 @@ Current AzerothCore does not include `spell_learn_spell` in the standard world d
 - Added login/create-time Mag'har racial synchronization to repair already-created characters.
 - Removed generated/manual installer SQL from the automatic `db-world` tree.
 - Moved optional world SQL outside `db-world` so AzerothCore does not install optional content automatically.
+
+## v5.7
+
+- Removed legacy `data/sql/db-world/base/playercreateinfo_spell.sql` from the AzerothCore auto-update tree.
+- Mag'har racials remain mandatory through the C++ create/login synchronization.
+- Fixes startup failure on Playerbots-compatible AzerothCore schemas without `playercreateinfo_spell`.
+
+## v5.8 runtime fixes
+
+- Repairs Mag'har reputation visibility for characters created before the RaceMask reputation fixes by refreshing applicable visible factions on login.
+- Adds locale-safe client fallbacks for Mag'har racial spell names/descriptions (110001-110004), preventing blank tooltips on non-enUS clients.
+- Adds locale-safe fallback text for Mag'har racial SkillLine 792.
+- Keeps original patch-J unchanged.
+
+
+## v5.9 reputation inheritance
+
+- Mag'har (Race 14) now inherits reputation eligibility directly from Orc race masks.
+- High Elf (Race 13) now inherits reputation eligibility directly from Night Elf race masks.
+- Existing Mag'har and High Elf characters refresh inherited visible factions on login.
+- Shapeshift model handling is intentionally unchanged in this release.
+
+### v5.9 tooltip correction
+- Corrected Mag'har racial spell tooltips for the German 3.3.5a client.
+- Added real deDE names, racial/passive subtexts and descriptions for spells 110001-110004.
+- Removed dynamic `$s1`/`$s2`/`$d` substitutions from the custom racial descriptions so the client does not depend on custom-spell tooltip expansion to display the explanatory text.
+- Kept the server `spell_dbc` override and client `Spell.dbc` synchronized.
+
+## V5.9 locale correction
+- Character creation custom-race flavor and racial ability text now selects enUS, deDE, frFR, esES (and esMX fallback) at runtime via GetLocale().
+- Localization is applied from CharacterCreate.lua after GlueStrings.lua so locale-specific Blizzard GlueStrings cannot erase the custom race strings.
+- No shapeshift changes. patch-J unchanged.
+
+## Locale correction update
+
+- Corrected custom DBC locale fields for the supported custom races and Mag'har racial data.
+- Added localized DBC text for `deDE`, `enUS`, `frFR`, `esES`, `esMX`, `ruRU`, `zhCN` and `zhTW`.
+- Added Russian, Simplified Chinese and Traditional Chinese character-creation descriptions and racial ability text.
+- Localized Mag'har racial Spell/SkillLine names and descriptions in the same client locales.
+- Added `tools/validate_locales.py` to verify CSV/DBC locale alignment.
+- Preserved the original optional patch-J unchanged.

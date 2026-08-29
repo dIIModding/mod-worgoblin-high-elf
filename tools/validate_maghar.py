@@ -49,7 +49,7 @@ for cls in sorted(set(orc)|set(mag)):
     ok(mag_racials.issubset(mag.get(cls,set())), f'ClassMask {cls}: missing one or more Maghar racials')
 
 
-# Maghar reputation masks: every Orc reputation slot must also accept RaceMask 8192.
+# Reputation inheritance: Maghar follows Orc; High Elf follows Night Elf.
 faction_csv=ROOT/'data/CSV from DBC/Faction.csv'
 with faction_csv.open(newline='',encoding='utf-8-sig') as f:
     faction_rows=list(csv.DictReader(f))
@@ -57,6 +57,7 @@ for r in faction_rows:
     for idx in range(1,5):
         m=int(r[f'ReputationRaceMask_{idx}'])
         ok(not (m & 2) or bool(m & 8192), f"Faction {r['ID']} slot {idx}: Orc reputation mask lacks Maghar bit")
+        ok(not (m & 8) or bool(m & 4096), f"Faction {r['ID']} slot {idx}: Night Elf reputation mask lacks High Elf bit")
 
 faction_dbc=ROOT/'data/patch-A.MPQ/DBFilesClient/Faction.dbc'
 raw=faction_dbc.read_bytes()
@@ -68,11 +69,37 @@ for n in range(rc):
     for idx in range(2,6):
         m=struct.unpack_from('<I',raw,off+idx*4)[0]
         ok(not (m & 2) or bool(m & 8192), f'Faction.dbc {rid} slot {idx-1}: Orc reputation mask lacks Maghar bit')
+        ok(not (m & 8) or bool(m & 4096), f'Faction.dbc {rid} slot {idx-1}: Night Elf reputation mask lacks High Elf bit')
 
-# Mandatory Maghar racials must not depend on PlayerStart.CustomSpells.
-mandatory=(ROOT/'data/sql/db-world/base/playercreateinfo_spell.sql').read_text(encoding='utf-8')
+# Mandatory Maghar racials must not depend on optional player-create spell tables.
+# They are synchronized by the module on character creation/login.
+cpp=(ROOT/'src/Worgoblin.cpp').read_text(encoding='utf-8')
 for spell in ['110001','110002','110003','110004']:
-    ok(spell in mandatory, f'Mandatory playercreateinfo_spell missing Maghar racial {spell}')
+    ok(spell in cpp, f'Worgoblin.cpp missing Maghar racial {spell}')
+ok('SyncMagharRacials(player);' in cpp, 'Maghar racial synchronization hook missing')
+ok('SyncInheritedReputationVisibility(player);' in cpp, 'Inherited reputation visibility repair hook missing')
+ok(not (ROOT/'data/sql/db-world/base/playercreateinfo_spell.sql').exists(),
+   'Legacy playercreateinfo_spell.sql must not be in the auto-update tree')
+
+
+# Maghar client localization: custom racial spells and skill line must have a non-empty deDE fallback.
+spell_csv=ROOT/'data/CSV from DBC/Spell.csv'
+with spell_csv.open(newline='',encoding='utf-8-sig') as f:
+    spell_rows={r['ID']:r for r in csv.DictReader(f) if r.get('ID') in {'110001','110002','110003','110004'}}
+for sid in ['110001','110002','110003','110004']:
+    r=spell_rows.get(sid)
+    ok(r is not None, f'Spell.csv missing Maghar racial {sid}')
+    if r:
+        ok(bool(r.get('Name_Lang_deDE')), f'Spell {sid}: missing deDE name/fallback')
+        ok(bool(r.get('Description_Lang_deDE')), f'Spell {sid}: missing deDE description/fallback')
+
+skill_csv=ROOT/'data/CSV from DBC/SkillLine.csv'
+with skill_csv.open(newline='',encoding='utf-8-sig') as f:
+    skill_rows={r['ID']:r for r in csv.DictReader(f)}
+r=skill_rows.get('792')
+ok(r is not None, 'SkillLine.csv missing Maghar racial skill line 792')
+if r:
+    ok(bool(r.get('DisplayName_Lang_deDE')), 'SkillLine 792: missing deDE display name/fallback')
 
 # Base patch-A is non-ARAC by default; Mag'har inherits the Orc class set.
 cb=ROOT/'data/CSV from DBC/CharBaseInfo.csv'
