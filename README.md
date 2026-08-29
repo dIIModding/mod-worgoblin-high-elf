@@ -91,18 +91,36 @@ Because WoW uses signature checks so as to not allow Interface files to be modif
 
 There is a longstanding bug in WotLK that causes your mouse to reset to the center of the screen, resulting in frequent disorientation while playing. It requires a patched client executable to fix, which causes compatibility issues with this module. However, you can use the script provided [here](https://github.com/idempotentiation/mod-worgoblin/releases/tag/patched-client-merger) to merge the two patched executables, allowing you to use this module alongside the camera fix.
 
-## 5) Run the provided SQL files against your world database
+## 5) Install the world database SQL
 
-Some tables in the database override DBC files. I am not sure exactly how that works, but I know that sometimes things don't work until I change the DB to agree with the DBC.
+The maintained release provides a single required installer:
 
-Assuming you are using default names for your databases, log into MySQL and run:
-
-```
-use acore_world;
-source /path/to/modules/mod-worgoblin-high-elf/data/sql/base/world/mod-worgoblin-high-elf.sql;
+```text
+data/sql/db-world/install.sql
 ```
 
-You can also choose to run one file at a time if you so wish.
+Import it into your AzerothCore world database (normally `acore_world`). It contains the complete maintained `dbc/` and `base/` SQL set in a deterministic order.
+
+Example from the MySQL/MariaDB command line:
+
+```sql
+USE acore_world;
+SOURCE C:/path/to/modules/mod-worgoblin-high-elf/data/sql/db-world/install.sql;
+```
+
+Or from a shell:
+
+```bash
+mysql -u root -p acore_world < data/sql/db-world/install.sql
+```
+
+Optional content such as additional trainers, mount vendors, DK quest additions and Cataclysm-style starting gear is **not** installed by the required installer. If you want those additions, import:
+
+```text
+data/sql/db-world/install-extras.sql
+```
+
+See `data/sql/db-world/README.md` for details.
 
 And with that, you are all done!
 

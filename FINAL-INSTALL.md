@@ -8,7 +8,7 @@ There is one `mod-worgoblin-high-elf` repository.
 2. Put this repository under `modules/mod-worgoblin-high-elf`.
 3. From the AzerothCore root run `modules/mod-worgoblin-high-elf/tools/apply-core-patch.sh` (or the PowerShell equivalent).
 4. Copy `data/patch-A.MPQ/DBFilesClient/*` to the server `Data/dbc` directory.
-5. Let AzerothCore's module SQL/update system import the module world SQL, or import the files in `data/sql/db-world` in the documented order for your setup.
+5. Import `data/sql/db-world/install.sql` into the world database (normally `acore_world`). Import `install-extras.sql` only if you want the optional trainers/vendors/DK quest/starting-gear additions.
 6. Reconfigure CMake and rebuild the core.
 7. Pack `data/patch-A.MPQ/` as client `patch-A.MPQ`.
 

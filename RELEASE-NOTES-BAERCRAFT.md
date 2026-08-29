@@ -23,3 +23,10 @@ Static validation does not replace runtime testing. The release should be tested
 - The only patch-J tree is the original upstream `data/Optional/patch-J.MPQ/`, verified byte-for-byte.
 - ARAC client support remains an optional **patch-A** `CharBaseInfo.dbc` overlay.
 - All maintained custom-race client work remains in `data/patch-A.MPQ/` (plus the optional patch-A ARAC overlay).
+
+## v5.2 database installer
+
+- Added `data/sql/db-world/install.sql` as the single required world-database installer.
+- Added `data/sql/db-world/install-extras.sql` for optional extra content.
+- The required installer combines all maintained `dbc/` and `base/` SQL files in a deterministic order.
+- Updated installation documentation to remove the obsolete SQL path from the original merged module.
