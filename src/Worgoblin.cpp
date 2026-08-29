@@ -13,6 +13,12 @@ namespace
     constexpr uint8 RACE_WORGEN_CUSTOM = 12;
     constexpr uint8 RACE_HIGH_ELF_CUSTOM = 13;
     constexpr uint8 RACE_MAGHAR_CUSTOM = 14;
+    constexpr uint8 RACE_TAUNKA_CUSTOM = 25;
+    constexpr uint8 RACE_BROKEN_CUSTOM = 26;
+    constexpr uint8 RACE_FOREST_TROLL_CUSTOM = 27;
+    constexpr uint8 RACE_DARK_IRON_CUSTOM = 28;
+    constexpr uint8 RACE_DARK_TROLL_CUSTOM = 29;
+    constexpr uint8 RACE_FROSTBORN_CUSTOM = 30;
 
     constexpr uint32 SPELL_BEST_DEALS_ANYWHERE = 69044;
 
@@ -186,6 +192,12 @@ namespace
             case 12: return cls == 1 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 8 || cls == 9 || cls == 11; // Worgen
             case 13: return cls == 1 || cls == 2 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 8 || cls == 9;   // High Elf
             case 14: return cls == 1 || cls == 3 || cls == 4 || cls == 6 || cls == 7 || cls == 9;                   // Mag'har (Orc class set)
+            case 25: return cls == 1 || cls == 3 || cls == 6 || cls == 7 || cls == 11;                              // Taunka (Tauren)
+            case 26: return cls == 1 || cls == 2 || cls == 3 || cls == 5 || cls == 6 || cls == 7 || cls == 8;       // Broken (Draenei)
+            case 27: return cls == 1 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 7 || cls == 8;       // Forest Troll
+            case 28: return cls == 1 || cls == 2 || cls == 3 || cls == 4 || cls == 5 || cls == 6;                   // Dark Iron (Dwarf)
+            case 29: return cls == 1 || cls == 3 || cls == 4 || cls == 5 || cls == 6 || cls == 7 || cls == 8;       // Dark Troll
+            case 30: return cls == 1 || cls == 2 || cls == 3 || cls == 4 || cls == 5 || cls == 6;                   // Frostborn (Dwarf)
             default: return false;
         }
     }
@@ -199,7 +211,7 @@ public:
     bool CanAccountCreateCharacter(uint32 /*accountId*/, uint8 charRace, uint8 charClass) override
     {
         if (sConfigMgr->GetOption<bool>("ARAC.Enable", false))
-            return charRace >= 1 && charRace <= 14 && charClass >= 1 && charClass <= 11 && charClass != 10;
+            return (charRace >= 1 && charRace <= 14 || charRace >= 25 && charRace <= 30) && charClass >= 1 && charClass <= 11 && charClass != 10;
 
         return IsStandardRaceClass(charRace, charClass);
     }
@@ -213,7 +225,7 @@ public:
     void OnPlayerLogin(Player* player) override
     {
         if (sConfigMgr->GetOption<bool>("Announce.Enable", true))
-            ChatHandler(player->GetSession()).SendSysMessage("This server is running the Worgoblin, High Elf and Mag'har module.");
+            ChatHandler(player->GetSession()).SendSysMessage("This server is running the Baercraft custom-race module (10 custom races).");
 
         SyncWorgenSpells(player);
         SyncMagharRacials(player);

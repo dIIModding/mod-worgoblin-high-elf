@@ -1,0 +1,72 @@
+diff --git a/src/server/shared/SharedDefines.h b/src/server/shared/SharedDefines.h
+--- a/src/server/shared/SharedDefines.h
++++ b/src/server/shared/SharedDefines.h
+@@ -83,7 +83,13 @@ enum Races
+     RACE_DRAENEI            = 11, // TITLE Draenei
+     RACE_WORGEN             = 12, // TITLE Worgen
+     RACE_HIGHELF            = 13, // TITLE High Elf
+-    RACE_MAGHAR             = 14  // TITLE Maghar Orc
++    RACE_MAGHAR             = 14, // TITLE Maghar Orc
++    RACE_TAUNKA             = 25,
++    RACE_BROKEN_CUSTOM      = 26,
++    RACE_FOREST_TROLL_CUSTOM= 27,
++    RACE_DARK_IRON          = 28,
++    RACE_DARK_TROLL         = 29,
++    RACE_FROSTBORN          = 30
+ };
+
+diff --git a/src/server/shared/enuminfo_SharedDefines.cpp b/src/server/shared/enuminfo_SharedDefines.cpp
+--- a/src/server/shared/enuminfo_SharedDefines.cpp
++++ b/src/server/shared/enuminfo_SharedDefines.cpp
+@@ -49,6 +49,12 @@ AC_API_EXPORT EnumText EnumUtils<Races>::ToString(Races value)
+         case RACE_WORGEN: return { "RACE_WORGEN", "Worgen", "" };
+         case RACE_HIGHELF: return { "RACE_HIGHELF", "High Elf", "" };
+         case RACE_MAGHAR: return { "RACE_MAGHAR", "Maghar Orc", "" };
++        case RACE_TAUNKA: return { "RACE_TAUNKA", "Taunka", "" };
++        case RACE_BROKEN_CUSTOM: return { "RACE_BROKEN_CUSTOM", "Broken", "" };
++        case RACE_FOREST_TROLL_CUSTOM: return { "RACE_FOREST_TROLL_CUSTOM", "Forest Troll", "" };
++        case RACE_DARK_IRON: return { "RACE_DARK_IRON", "Dark Iron Dwarf", "" };
++        case RACE_DARK_TROLL: return { "RACE_DARK_TROLL", "Dark Troll", "" };
++        case RACE_FROSTBORN: return { "RACE_FROSTBORN", "Frostborn", "" };
+         default: throw std::out_of_range("value");
+@@ -56,1 +62,1 @@
+-AC_API_EXPORT std::size_t EnumUtils<Races>::Count() { return 14; }
++AC_API_EXPORT std::size_t EnumUtils<Races>::Count() { return 20; }
+@@ -72,6 +78,12 @@ AC_API_EXPORT Races EnumUtils<Races>::FromIndex(std::size_t index)
+         case 11: return RACE_WORGEN;
+         case 12: return RACE_HIGHELF;
+         case 13: return RACE_MAGHAR;
++        case 14: return RACE_TAUNKA;
++        case 15: return RACE_BROKEN_CUSTOM;
++        case 16: return RACE_FOREST_TROLL_CUSTOM;
++        case 17: return RACE_DARK_IRON;
++        case 18: return RACE_DARK_TROLL;
++        case 19: return RACE_FROSTBORN;
+@@ -95,6 +107,12 @@ AC_API_EXPORT std::size_t EnumUtils<Races>::ToIndex(Races value)
+         case RACE_WORGEN: return 11;
+         case RACE_HIGHELF: return 12;
+         case RACE_MAGHAR: return 13;
++        case RACE_TAUNKA: return 14;
++        case RACE_BROKEN_CUSTOM: return 15;
++        case RACE_FOREST_TROLL_CUSTOM: return 16;
++        case RACE_DARK_IRON: return 17;
++        case RACE_DARK_TROLL: return 18;
++        case RACE_FROSTBORN: return 19;
+         default: throw std::out_of_range("value");
+
+diff --git a/src/server/game/Entities/Player/Player.cpp b/src/server/game/Entities/Player/Player.cpp
+--- a/src/server/game/Entities/Player/Player.cpp
++++ b/src/server/game/Entities/Player/Player.cpp
+@@ -5507,9 +5507,15 @@ TeamId Player::TeamIdForRace(uint8 race)
+         case RACE_GOBLIN:
+         case RACE_MAGHAR:
++        case RACE_TAUNKA:
++        case RACE_FOREST_TROLL_CUSTOM:
++        case RACE_DARK_TROLL:
+             return TEAM_HORDE;
+         case RACE_WORGEN:
+         case RACE_HIGHELF:
++        case RACE_BROKEN_CUSTOM:
++        case RACE_DARK_IRON:
++        case RACE_FROSTBORN:
+             return TEAM_ALLIANCE;
