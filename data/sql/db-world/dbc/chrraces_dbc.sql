@@ -291,7 +291,7 @@ INSERT INTO `chrraces_dbc` (
 	4141,
 	51,
 	52,
-	'Mo',
+	'Or',
 	1,
 	7,
 	15007,
