@@ -167,7 +167,7 @@ public:
             SyncRunningWild(player);
     }
 
-    void OnPlayerResurrect(Player* player, float /*restorePercent*/, bool /*applySickness*/) override
+    void OnPlayerResurrect(Player* player, float /*restorePercent*/, bool& /*applySickness*/) override
     {
         if (TwoFormsEnabled() && IsWorgen(player))
             RemoveHumanForm(player);

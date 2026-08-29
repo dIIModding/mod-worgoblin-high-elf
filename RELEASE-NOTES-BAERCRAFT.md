@@ -7,7 +7,7 @@ Main changes versus the uploaded fork:
 - Playerbots Race 14 support
 - fixed DBC/CSV synchronization for changed character appearance/start datasets
 - fixed duplicate merged SQL composite keys discovered during final audit
-- fixed current AzerothCore `OnPlayerResurrect(..., bool)` hook signature
+- fixed current AzerothCore `OnPlayerResurrect(..., bool&)` hook signature
 - regenerated Core and Playerbots patches in clean `git apply` format
 - fixed Mag'har GM race label (no Goblin fall-through)
 - Worgen Two Forms / combat form / Running Wild C++ integration

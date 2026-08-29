@@ -1,140 +1,128 @@
 # Purpose
+This repository is my attempt at merging the Worgoblin and AzerothCore High Elf modules, as well as some other DBC-reliant modules. Any two modules that rely on the same DBCs need to be merged manually, unfortunately. This requires making them compatible in certain ways, and at the end of the day, I had to make some editorial decisions that went beyond a simple merger.
 
-This repository merges and maintains several AzerothCore custom-race and DBC-dependent modifications in a single compatible module.
+## patch-J.MPQ
+If you don't like these changes, the optional patch-J.MPQ is a simple patch that contains (client-side and, optionally, server-side) DBCs that disable my taxipath edits, Flying in Azeroth, ARAC's race/class additions, and even interface files that hide the extra races themselves from the character creation screen (but you can safely delete that Interface folder if you want to make them).
 
-The project originally combined the Worgoblin and AzerothCore High Elf modules together with several other DBC-dependent modifications. Since modules that modify the same DBC files cannot simply be installed independently, their changes have to be merged and kept synchronized between the client, server DBC files, SQL data and AzerothCore itself.
+Another method is to delete my edited TaxiPath.dbc, TaxiPathNodes.dbc, and AreaTable.dbc from patch-A.MPQ – the ones in patch-J.MPQ are the default enUS ones anyway. However, ChrRaces.dbc is edited to include the custom races.
 
-This maintained fork extends that work and adds full **Mag'har Orc support as Race 14**, fixes several inconsistencies in the original merged data, updates the AzerothCore integration and adds optional Playerbots support.
+I also considered making a patch that would camouflage the extra races as existing ones (Worgen –> Night Elf, Goblin –> Orc, High Elf –> Human), but it would be too much work to make it work properly, e.g. not crashing as soon as you get too close to a barber shop. It would also be too much to work to maintain.
 
-The currently supported custom races are:
+## TaxiPath and TaxiPathNodes
+I have edited in a flight path from Auberdine to the Exodar and back. It's janky, but it works. It just always annoyed me that it didn't already exist.
 
-- Goblin
-- Worgen
-- High Elf
-- Mag'har Orc (Race 14)
+## Fly Anywhere
+Allows players to fly anywhere as soon as they learn flying (though Northrend still requires Cold Weather Flying).
 
----
+## ARAC (All Races All Classes)
+Allows all races to be all classes. The updated version fixed some bugs in the original and adds a few spells. I noticed some missing combinations (e.g. Blood Elf Druid) were missing spells in some files, so I have added those in there as well as extending the module to cover Worgen, Goblins and High Elves.
 
-# Features
+## Worgoblin Module
+[![core-build](https://github.com/benjymansy123/mod-worgoblin/actions/workflows/core-build.yml/badge.svg)](https://github.com/benjymansy123/mod-worgoblin/actions/workflows/core-build.yml)
 
-## Mag'har Orc
+This is a module for [AzerothCore](http://www.azerothcore.org) that adds Worgen, Goblins, and numerous features related to their playability.
 
-This fork adds **Mag'har Orc as a fully integrated playable Horde race**.
+### Features
 
-| Property | Value |
-|---|---|
-| Race ID | `14` |
-| RaceMask | `8192` |
-| Racial Skill Line | `792` |
-| Faction | Horde |
-| Base race behavior | Orc |
+- Worgen as a playable Alliance race and goblins as a playable Horde race
+- Optional alpha Worgen models and Gilnean voices
+- Mage and warlock class trainers in Teldrassil (I ought to extend this to give ARAC combinations access to trainers in their starting areas)
+- Compatibility patches for PlayerBots and Individual Progression modules
 
-Mag'har uses Orc-compatible starting data and receives the appropriate Orc-derived:
+#### NYI Features
+- Mount vendors
+- Worgen druid forms (currently uses night elf forms)
+- Two Forms and Running Wild (spells for each gender [and speed combination] work, but learning the right ones currently requires lua support)
+- Vanilla goblin models
 
-- Starting location
-- Class initialization
-- Weapon skills
-- Armor skills
-- Language support
-- Item eligibility
-- Quest eligibility
-- Action bar initialization
-- Class spell initialization
+### Important Notes
+This module makes *heavy* use of client patching and modification. Because of this, it is recommended to use a [clean, unmodified enUS WoW client](https://www.chromiecraft.com/downloads) as issues have been reported due to use of other clients, such as the one offered from Warmane. The HD patch included on the ChromieCraft website has been known to cause issues with this patch. It is for that reason that it's recommended for you to use the HD patch adapted to the Worgoblin module in particular, which can be found [here](https://github.com/benjymansy123/mod-worgoblin/releases/tag/hd-patch) with instructions on how to install it.
 
-### Mag'har Racials
+(It may not work with *this* module, however.)
 
-Mag'har uses its own racial abilities instead of inheriting the Orc racial spell set:
+## AzerothCore High Elf
+Mod to add High Elves as playable characters on Azeroth Core with support for mod-playerbots. By Abracadaniel22.
 
-| Spell ID | Ability |
-|---:|---|
-| `110001` | Ancestral Call |
-| `110002` | Savage Blood |
-| `110003` | Sympathetic Vigor |
-| `110004` | Unwavering Will |
+### Features
 
-Race 14 support is synchronized across the relevant client DBC data, server DBC overrides, SQL data, RaceMasks and AzerothCore race definitions.
+- A new High Elf alliance race is added
+- - It shares the same models as the Blood Elf race
+- - It shares the same starting zone, reputation, skills as the humans (but Turtle WoW-based racials)
+- - High Elves can be any class except shaman or druid (in the non-ARAC version)
 
-The default non-ARAC configuration uses the intended Orc-compatible class set for Mag'har rather than exposing every class.
+- Compatible with HD models
 
----
+# How to Install
 
-## Worgen
+## 1) Replace the DBC files in your AzerothCore Data directory with the ones provided in data/patch-A.MPQ/DBFilesClient
 
-Worgen remains a fully playable Alliance race.
+Copy the contents of the DBFilesClient folder (`mod-worgoblin-high-elf/data/patch-A.MPQ/DBFilesClient`) to your AzerothCore `Data/dbc` directory (defined by `DataDir` in `worldserver.conf`). I recommend backing up your DBC folder before overwriting these files.
 
-This maintained version integrates functionality that previously depended on Lua scripts or was listed as not yet implemented.
+If you're using the alpha models and/or Gilnean voice files, overwrite the relevant DBC files.
 
-### Two Forms
+## 2) Copy patch-A.MPQ from (`mod-worgoblin-high-elf/data/patch-A.MPQ`) to your Data folder in your WoW client
 
-**Two Forms is implemented in the module.**
+Overwrite the relevant files in `patch-A.MPQ/DBFilesClient` if you're using the alpha models and/or Gilnean voice files.
 
-The intended behavior is:
+## 2.5) Optional: compatibility patches
 
-- Human form can be selected outside combat.
-- Entering combat automatically forces Worgen form.
-- Worgen form is maintained during combat.
-- After combat the player may manually return to human form.
-- Male and female Worgen use the appropriate form handling.
+### [Playerbots](https://github.com/liyunfan1223/mod-playerbots)
 
-Two Forms can be controlled through the module configuration.
+This patch fixes the problem of bots failing to recognize Worgen and High Elf as Alliance races and allows playerbots to spawn as Worgen, Goblins and High Elves.
 
-### Running Wild
+To apply the patch, copy playerbots.patch to the root of your Playerbots directory and run the following commands from there:
 
-Running Wild handling is integrated into the module rather than requiring the old Lua workaround.
+```
+git apply --ignore-space-change --ignore-whitespace playerbots.patch
+git add .
+git commit -m "Add worgoblin-high-elf playerbots patch"
+```
 
-The module handles:
+There is also a patch for Individual Progression. I tried to merge it too, but I don't use that mod myself and so can't test it. Take it for what it's worth.
 
-- Male/female Running Wild variants
-- Riding skill progression
-- Correct spell synchronization
+## 3) Compile and install AzerothCore
 
-The old Lua implementations are retained only as legacy/reference material where applicable and should not be required for the maintained implementation.
+See AzerothCore's [official documentation](https://www.azerothcore.org/wiki/installing-a-module) for more details about compiling and installing modules. If you applied one of the compatibility patches after a previous installation, you will have to recompile AzerothCore.
 
----
+## 4) Remove signature checks from your WoW executable
+Windows users can use [this patcher](https://www.wowmodding.net/files/file/283-wow-335-patcher-custom-item-fix/) created by kebabstorm to patch Wow.exe file (also available from [this](https://github.com/anzz1/WoWPatcher335/releases) GitHub repository). macOS users can download this [pre-patched .app file](https://github.com/benjymansy123/custom-race-ac-12_6_21/releases/download/sig-check/WoW.app.zip), since no easy patcher exists for macOS.
 
-## Goblin
+Because WoW uses signature checks so as to not allow Interface files to be modified, we need to remove those checks in order to be able to use custom races. This is accomplished using the patcher included in the repo. Move the patcher into your WoW client directory and run it. Again, feel free to make a backup of your original executable.
 
-Goblin remains a fully playable Horde race with the original Worgoblin functionality integrated into the merged module.
+There is a longstanding bug in WotLK that causes your mouse to reset to the center of the screen, resulting in frequent disorientation while playing. It requires a patched client executable to fix, which causes compatibility issues with this module. However, you can use the script provided [here](https://github.com/idempotentiation/mod-worgoblin/releases/tag/patched-client-merger) to merge the two patched executables, allowing you to use this module alongside the camera fix.
 
-Existing Goblin racial, starting and client-side support is retained while sharing the same synchronized DBC environment as:
+## 5) Run the provided SQL files against your world database
 
-- Worgen
-- High Elf
-- Mag'har Orc
+Some tables in the database override DBC files. I am not sure exactly how that works, but I know that sometimes things don't work until I change the DB to agree with the DBC.
 
----
+Assuming you are using default names for your databases, log into MySQL and run:
 
-## High Elf
+```
+use acore_world;
+source /path/to/modules/mod-worgoblin-high-elf/data/sql/base/world/mod-worgoblin-high-elf.sql;
+```
 
-High Elf remains a playable Alliance race based on the AzerothCore High Elf implementation by Abracadaniel22.
+You can also choose to run one file at a time if you so wish.
 
-High Elves:
+And with that, you are all done!
 
-- Use Blood Elf-based character models
-- Use the existing High Elf starting/reputation implementation
-- Retain their custom racial implementation
-- Are integrated into the same merged DBC set as Goblin, Worgen and Mag'har
-- Are supported by the optional Playerbots integration
+# Credits
+* heyitsbench and Helias for the [Worgoblin]([url](https://github.com/heyitsbench/mod-worgoblin)) [modules]([url](https://github.com/Helias/mod-worgoblin))
+* idempotentiation for the [Worgoblin fork]([url](https://github.com/idempotentiation/mod-worgoblin)) with patches
+* abracadaniel22 for the [High Elf custom race]([url](https://github.com/abracadaniel22/azerothcore-highelf)) and [Fly Anywhere]([url](https://github.com/abracadaniel22/mod-fly-anywhere)) modules
+* heyitsbench (again) for the original [ARAC]([url](https://github.com/heyitsbench/mod-arac)) module
+* ChromWolf for the updated [ARAC]([url](https://github.com/ChromWolf/mod-arac-updated)) module
+* gitdalisar for the [Faction Free]([url](https://github.com/gitdalisar/mod-Faction-Free)) module (which I may or may not implement in the future)
+* Several people who helped on Discord
 
-When ARAC is disabled, High Elves use the intended restricted class matrix rather than all classes.
 
----
+## Maghar Orc support
+This fork includes Race 14 (Maghar Orc) as a fully wired playable race. Maghar inherits Orc class/start-zone, weapon, armor, language and item/quest eligibility, while using its own racial skill line (792) and racial spells 110001-110004. CharBaseInfo and server-side race/skill DBC overrides are synchronized for RaceMask 8192.
 
-# Client Patches
+## Baercraft maintained release
 
-## patch-A.MPQ
+This fork completes Mag'har Race 14 support, updates the custom-race Core patch, adds optional Playerbots integration, and implements Worgen Two Forms/Running Wild support in C++. Runtime defaults keep ARAC and Fly Anywhere disabled.
 
-`data/patch-A.MPQ` is the **maintained client patch source** for this fork.
+`patch-A.MPQ` is the maintained client source. The original upstream `data/Optional/patch-J.MPQ` is kept byte-for-byte unchanged. ARAC requires the optional patch-A CharBaseInfo overlay because the client race/class matrix cannot be changed by server config alone. Fly Anywhere is config-gated server-side while patch-A carries the fly-capable AreaTable.
 
-It contains the merged client-side data required by the custom races and should be considered the primary client patch for this module.
-
-The supplied directory is intentionally kept as an unpacked MPQ source directory in Git.
-
-```text
-data/
-└── patch-A.MPQ/
-    └── DBFilesClient/
-        ├── AreaTable.dbc
-        ├── CharBaseInfo.dbc
-        ├── ChrRaces.dbc
-        └── ...
+See `FINAL-INSTALL.md`, `CLIENT-PROFILES.md`, and `RELEASE-NOTES-BAERCRAFT.md` before building.

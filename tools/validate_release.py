@@ -111,8 +111,7 @@ for name in ['CharBaseInfo','ChrRaces','SkillLine','SkillLineAbility','SkillRace
 cpp=(ROOT/'src/Worgoblin.cpp').read_text(encoding='utf-8'); conf=(ROOT/'conf/mod_worgoblin_high_elf.conf.dist').read_text(encoding='utf-8')
 for needle in ['ARAC.Enable','FlyAnywhere.Enable','Worgen.TwoForms.Enable','OnPlayerCanFlyInZone','CanAccountCreateCharacter','OnPlayerEnterCombat','OnPlayerLearnSpell']:
     ok(needle in cpp or needle in conf, f'Missing runtime integration: {needle}')
-ok('OnPlayerResurrect(Player* player, float /*restorePercent*/, bool /*applySickness*/)' in cpp, 'OnPlayerResurrect does not use current AzerothCore bool signature')
-ok('bool& /*applySickness*/' not in cpp, 'Legacy OnPlayerResurrect bool& signature remains')
+ok('OnPlayerResurrect(Player* player, float /*restorePercent*/, bool& /*applySickness*/)' in cpp, 'OnPlayerResurrect does not use current AzerothCore bool& signature')
 ok('ARAC.Enable = 0' in conf,'ARAC default is not OFF'); ok('FlyAnywhere.Enable = 0' in conf,'FlyAnywhere default is not OFF'); ok('Worgen.TwoForms.Enable = 1' in conf,'Worgen Two Forms default is not ON')
 
 if errors:
