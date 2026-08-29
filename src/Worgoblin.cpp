@@ -9,8 +9,14 @@
 namespace
 {
     constexpr uint8 RACE_WORGEN_CUSTOM = 12;
+    constexpr uint8 RACE_MAGHAR_CUSTOM = 14;
 
     constexpr uint32 SPELL_BEST_DEALS_ANYWHERE = 69044;
+
+    constexpr uint32 SPELL_MAGHAR_ANCESTRAL_CALL = 110001;
+    constexpr uint32 SPELL_MAGHAR_SAVAGE_BLOOD = 110002;
+    constexpr uint32 SPELL_MAGHAR_SYMPATHETIC_VIGOR = 110003;
+    constexpr uint32 SPELL_MAGHAR_UNWAVERING_WILL = 110004;
     constexpr uint32 SPELL_DARKFLIGHT = 68992;
     constexpr uint32 SPELL_TWO_FORMS_MALE = 68996;
     constexpr uint32 SPELL_TWO_FORMS_FEMALE = 68995;
@@ -32,6 +38,29 @@ namespace
     bool IsWorgen(Player const* player)
     {
         return player && player->getRace() == RACE_WORGEN_CUSTOM;
+    }
+
+    bool IsMaghar(Player const* player)
+    {
+        return player && player->getRace() == RACE_MAGHAR_CUSTOM;
+    }
+
+    void SyncMagharRacials(Player* player)
+    {
+        if (!IsMaghar(player))
+            return;
+
+        constexpr uint32 magharRacials[] =
+        {
+            SPELL_MAGHAR_ANCESTRAL_CALL,
+            SPELL_MAGHAR_SAVAGE_BLOOD,
+            SPELL_MAGHAR_SYMPATHETIC_VIGOR,
+            SPELL_MAGHAR_UNWAVERING_WILL
+        };
+
+        for (uint32 spellId : magharRacials)
+            if (!player->HasSpell(spellId))
+                player->learnSpell(spellId, false);
     }
 
     void RemoveKnownSpell(Player* player, uint32 spellId)
@@ -142,11 +171,13 @@ public:
             ChatHandler(player->GetSession()).SendSysMessage("This server is running the Worgoblin, High Elf and Mag'har module.");
 
         SyncWorgenSpells(player);
+        SyncMagharRacials(player);
     }
 
     void OnPlayerCreate(Player* player) override
     {
         SyncWorgenSpells(player);
+        SyncMagharRacials(player);
     }
 
     void OnPlayerLearnSpell(Player* player, uint32 spellId) override

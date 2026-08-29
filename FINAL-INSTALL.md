@@ -8,7 +8,7 @@ There is one `mod-worgoblin-high-elf` repository.
 2. Put this repository under `modules/mod-worgoblin-high-elf`.
 3. From the AzerothCore root run `modules/mod-worgoblin-high-elf/tools/apply-core-patch.sh` (or the PowerShell equivalent).
 4. Copy `data/patch-A.MPQ/DBFilesClient/*` to the server `Data/dbc` directory.
-5. Import `data/sql/db-world/install.sql` into the world database (normally `acore_world`). Import `install-extras.sql` only if you want the optional trainers/vendors/DK quest/starting-gear additions.
+5. Let AzerothCore apply the required files under `data/sql/db-world/` automatically. Do not manually import them when the module updater is enabled. Optional content is stored under `data/sql/optional-world/` and must be imported manually only if desired.
 6. Reconfigure CMake and rebuild the core.
 7. Pack `data/patch-A.MPQ/` as client `patch-A.MPQ`.
 
@@ -46,3 +46,8 @@ Before release this tree is checked with:
 `python3 tools/validate_release.py`
 
 Additionally both integration patches were regenerated as standard `git apply` patches and validated with `git apply --check` against their bundled source snapshots.
+
+
+### AzerothCore spell_learn_spell compatibility
+
+Current AzerothCore does not include `spell_learn_spell` in the standard world database schema. The legacy Worgoblin SQL for that table is therefore not imported. Worgen Running Wild synchronization is handled in `src/Worgoblin.cpp`.

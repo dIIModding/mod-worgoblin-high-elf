@@ -90,49 +90,24 @@ Windows users can use [this patcher](https://www.wowmodding.net/files/file/283-w
 Because WoW uses signature checks so as to not allow Interface files to be modified, we need to remove those checks in order to be able to use custom races. This is accomplished using the patcher included in the repo. Move the patcher into your WoW client directory and run it. Again, feel free to make a backup of your original executable.
 
 There is a longstanding bug in WotLK that causes your mouse to reset to the center of the screen, resulting in frequent disorientation while playing. It requires a patched client executable to fix, which causes compatibility issues with this module. However, you can use the script provided [here](https://github.com/idempotentiation/mod-worgoblin/releases/tag/patched-client-merger) to merge the two patched executables, allowing you to use this module alongside the camera fix.
+## Database installation
 
-## 5) Install the world database SQL
+The required world-database SQL is installed by AzerothCore's **module database updater**. Do not manually import `data/sql/db-world/*.sql` when automatic updates are enabled.
 
-The maintained release provides a single required installer:
-
-```text
-data/sql/db-world/install.sql
-```
-
-Import it into your AzerothCore world database (normally `acore_world`). It contains the complete maintained `dbc/` and `base/` SQL set in a deterministic order.
-
-Example from the MySQL/MariaDB command line:
-
-```sql
-USE acore_world;
-SOURCE C:/path/to/modules/mod-worgoblin-high-elf/data/sql/db-world/install.sql;
-```
-
-Or from a shell:
-
-```bash
-mysql -u root -p acore_world < data/sql/db-world/install.sql
-```
-
-Optional content such as additional trainers, mount vendors, DK quest additions and Cataclysm-style starting gear is **not** installed by the required installer. If you want those additions, import:
+Required module SQL lives under:
 
 ```text
-data/sql/db-world/install-extras.sql
+data/sql/db-world/base/
+data/sql/db-world/dbc/
 ```
 
-See `data/sql/db-world/README.md` for details.
+Optional content is stored outside the automatic update tree at:
 
-And with that, you are all done!
+```text
+data/sql/optional-world/
+```
 
-# Credits
-* heyitsbench and Helias for the [Worgoblin]([url](https://github.com/heyitsbench/mod-worgoblin)) [modules]([url](https://github.com/Helias/mod-worgoblin))
-* idempotentiation for the [Worgoblin fork]([url](https://github.com/idempotentiation/mod-worgoblin)) with patches
-* abracadaniel22 for the [High Elf custom race]([url](https://github.com/abracadaniel22/azerothcore-highelf)) and [Fly Anywhere]([url](https://github.com/abracadaniel22/mod-fly-anywhere)) modules
-* heyitsbench (again) for the original [ARAC]([url](https://github.com/heyitsbench/mod-arac)) module
-* ChromWolf for the updated [ARAC]([url](https://github.com/ChromWolf/mod-arac-updated)) module
-* gitdalisar for the [Faction Free]([url](https://github.com/gitdalisar/mod-Faction-Free)) module (which I may or may not implement in the future)
-* Several people who helped on Discord
-
+Install optional SQL manually only when you explicitly want that extra content.
 
 ## Maghar Orc support
 This fork includes Race 14 (Maghar Orc) as a fully wired playable race. Maghar inherits Orc class/start-zone, weapon, armor, language and item/quest eligibility, while using its own racial skill line (792) and racial spells 110001-110004. CharBaseInfo and server-side race/skill DBC overrides are synchronized for RaceMask 8192.
@@ -144,3 +119,8 @@ This fork completes Mag'har Race 14 support, updates the custom-race Core patch,
 `patch-A.MPQ` is the maintained client source. The original upstream `data/Optional/patch-J.MPQ` is kept byte-for-byte unchanged. ARAC requires the optional patch-A CharBaseInfo overlay because the client race/class matrix cannot be changed by server config alone. Fly Anywhere is config-gated server-side while patch-A carries the fly-capable AreaTable.
 
 See `FINAL-INSTALL.md`, `CLIENT-PROFILES.md`, and `RELEASE-NOTES-BAERCRAFT.md` before building.
+
+
+### AzerothCore spell_learn_spell compatibility
+
+Current AzerothCore does not include `spell_learn_spell` in the standard world database schema. The legacy Worgoblin SQL for that table is therefore not imported. Worgen Running Wild synchronization is handled in `src/Worgoblin.cpp`.

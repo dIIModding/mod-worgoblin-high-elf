@@ -1,3 +1,9 @@
+
+## v5.4 SQL installer fix
+
+- Fixed idempotent installation of `creaturemodeldata_dbc`.
+- Added missing IDs 3516, 3517, 3518, 3519, 3805, 3845 and 3846 to the replacement set.
+- Uses `REPLACE INTO` for the merged CreatureModelData DBC overrides so a partially installed or previously modified world database can be safely re-run.
 # Baercraft custom-races release
 
 Main changes versus the uploaded fork:
@@ -24,9 +30,39 @@ Static validation does not replace runtime testing. The release should be tested
 - ARAC client support remains an optional **patch-A** `CharBaseInfo.dbc` overlay.
 - All maintained custom-race client work remains in `data/patch-A.MPQ/` (plus the optional patch-A ARAC overlay).
 
-## v5.2 database installer
+## v5.3 database installer
 
 - Added `data/sql/db-world/install.sql` as the single required world-database installer.
 - Added `data/sql/db-world/install-extras.sql` for optional extra content.
 - The required installer combines all maintained `dbc/` and `base/` SQL files in a deterministic order.
 - Updated installation documentation to remove the obsolete SQL path from the original merged module.
+
+
+## v5.3 SQL installer fix
+
+- Made `playercreateinfo_skills` RaceMask migrations idempotent.
+- Replaced primary-key-changing `UPDATE` statements with `INSERT IGNORE` plus targeted source-row cleanup.
+- Prevents duplicate-key errors when `install.sql` is re-run after a partial or previous installation.
+- Excludes the normal Orc racial skill line from Mag'har inheritance; Mag'har keeps its dedicated racial skill line 792.
+
+
+### AzerothCore spell_learn_spell compatibility
+
+Current AzerothCore does not include `spell_learn_spell` in the standard world database schema. The legacy Worgoblin SQL for that table is therefore not imported. Worgen Running Wild synchronization is handled in `src/Worgoblin.cpp`.
+
+
+## v5.5
+
+- Remove obsolete `spell_learn_spell` SQL from the required installer for current AzerothCore.
+- Keep the old statement only as a non-imported legacy reference.
+- Running Wild remains handled by the C++ module.
+
+
+## v5.6 runtime fixes
+
+- Added Mag'har RaceMask 8192 to every Faction.dbc reputation slot that accepts Orc RaceMask 2, fixing the empty Reputation pane.
+- Added matching `faction_dbc` server overrides.
+- Moved mandatory Mag'har racial spells 110001-110004 into `playercreateinfo_spell` so they do not depend on `PlayerStart.CustomSpells`.
+- Added login/create-time Mag'har racial synchronization to repair already-created characters.
+- Removed generated/manual installer SQL from the automatic `db-world` tree.
+- Moved optional world SQL outside `db-world` so AzerothCore does not install optional content automatically.

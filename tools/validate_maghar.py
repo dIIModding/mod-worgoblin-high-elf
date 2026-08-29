@@ -48,6 +48,32 @@ for cls in sorted(set(orc)|set(mag)):
         ok(expected == actual, f'ClassMask {cls}: Maghar class spell kit differs from Orc kit')
     ok(mag_racials.issubset(mag.get(cls,set())), f'ClassMask {cls}: missing one or more Maghar racials')
 
+
+# Maghar reputation masks: every Orc reputation slot must also accept RaceMask 8192.
+faction_csv=ROOT/'data/CSV from DBC/Faction.csv'
+with faction_csv.open(newline='',encoding='utf-8-sig') as f:
+    faction_rows=list(csv.DictReader(f))
+for r in faction_rows:
+    for idx in range(1,5):
+        m=int(r[f'ReputationRaceMask_{idx}'])
+        ok(not (m & 2) or bool(m & 8192), f"Faction {r['ID']} slot {idx}: Orc reputation mask lacks Maghar bit")
+
+faction_dbc=ROOT/'data/patch-A.MPQ/DBFilesClient/Faction.dbc'
+raw=faction_dbc.read_bytes()
+magic,rc,fc,rs,ss=struct.unpack('<4s4I',raw[:20])
+ok(magic==b'WDBC' and fc==57 and rs==228, 'Faction.dbc header/format unexpected')
+for n in range(rc):
+    off=20+n*rs
+    rid=struct.unpack_from('<I',raw,off)[0]
+    for idx in range(2,6):
+        m=struct.unpack_from('<I',raw,off+idx*4)[0]
+        ok(not (m & 2) or bool(m & 8192), f'Faction.dbc {rid} slot {idx-1}: Orc reputation mask lacks Maghar bit')
+
+# Mandatory Maghar racials must not depend on PlayerStart.CustomSpells.
+mandatory=(ROOT/'data/sql/db-world/base/playercreateinfo_spell.sql').read_text(encoding='utf-8')
+for spell in ['110001','110002','110003','110004']:
+    ok(spell in mandatory, f'Mandatory playercreateinfo_spell missing Maghar racial {spell}')
+
 # Base patch-A is non-ARAC by default; Mag'har inherits the Orc class set.
 cb=ROOT/'data/CSV from DBC/CharBaseInfo.csv'
 with cb.open(newline='',encoding='utf-8-sig') as f:
@@ -83,7 +109,7 @@ for name in ['CharBaseInfo','ChrRaces','SkillLine','SkillLineAbility','SkillRace
 # Runtime feature gates and Worgen C++ integration.
 cpp=(ROOT/'src/Worgoblin.cpp').read_text(encoding='utf-8')
 conf=(ROOT/'conf/mod_worgoblin_high_elf.conf.dist').read_text(encoding='utf-8')
-for needle in ['ARAC.Enable', 'FlyAnywhere.Enable', 'Worgen.TwoForms.Enable', 'OnPlayerCanFlyInZone', 'CanAccountCreateCharacter', 'OnPlayerEnterCombat', 'OnPlayerLearnSpell']:
+for needle in ['ARAC.Enable', 'FlyAnywhere.Enable', 'Worgen.TwoForms.Enable', 'OnPlayerCanFlyInZone', 'CanAccountCreateCharacter', 'OnPlayerEnterCombat', 'OnPlayerLearnSpell', 'SyncMagharRacials']:
     ok(needle in cpp or needle in conf, f'Missing runtime integration: {needle}')
 ok('ARAC.Enable = 0' in conf, 'ARAC default is not OFF')
 ok('FlyAnywhere.Enable = 0' in conf, 'FlyAnywhere default is not OFF')

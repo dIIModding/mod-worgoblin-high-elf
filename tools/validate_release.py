@@ -54,6 +54,12 @@ for rel,needles in checks.items():
     text=(ROOT/rel).read_text(encoding='utf-8')
     for n in needles: ok(n in text, f'{rel}: missing {n}')
 
+# playercreateinfo_skills racemask is part of its primary key; in-place
+# racemask UPDATEs can collide on repeated/partial installs.
+skills_sql=(ROOT/'data/sql/db-world/base/playercreateinfo_skills.sql').read_text(encoding='utf-8').lower()
+ok(not re.search(r'update\s+`?playercreateinfo_skills`?\s+set\s+`?racemask`?', skills_sql),
+   'playercreateinfo_skills.sql: unsafe in-place racemask UPDATE found')
+
 # No duplicate composite keys in the main merged creation datasets.
 def numeric_rows(path,k):
     rows=[]
