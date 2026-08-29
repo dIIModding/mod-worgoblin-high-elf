@@ -19,14 +19,12 @@ Main changes versus the uploaded fork:
 - Worgen Two Forms / combat form / Running Wild C++ integration
 - ARAC server gate default OFF, with optional patch-A CharBaseInfo overlay for client UI
 - Fly Anywhere default OFF but config-switchable using fly-capable AreaTable in patch-A plus server gate
-- original upstream patch-J preserved byte-for-byte and no generated patch-J variants
 
 Static validation does not replace runtime testing. The release should be tested on a fresh database/client with at least one character per custom race/class combination and, for Playerbots, bot creation/equipment/leveling smoke tests.
 
 
 ## V5 packaging cleanup
 - Removed obsolete generated client-profile/source directories from intermediate builds.
-- The only patch-J tree is the original upstream `data/Optional/patch-J.MPQ/`, verified byte-for-byte.
 - ARAC client support remains an optional **patch-A** `CharBaseInfo.dbc` overlay.
 - All maintained custom-race client work remains in `data/patch-A.MPQ/` (plus the optional patch-A ARAC overlay).
 
@@ -78,7 +76,6 @@ Current AzerothCore does not include `spell_learn_spell` in the standard world d
 - Repairs Mag'har reputation visibility for characters created before the RaceMask reputation fixes by refreshing applicable visible factions on login.
 - Adds locale-safe client fallbacks for Mag'har racial spell names/descriptions (110001-110004), preventing blank tooltips on non-enUS clients.
 - Adds locale-safe fallback text for Mag'har racial SkillLine 792.
-- Keeps original patch-J unchanged.
 
 
 ## v5.9 reputation inheritance
@@ -97,7 +94,6 @@ Current AzerothCore does not include `spell_learn_spell` in the standard world d
 ## V5.9 locale correction
 - Character creation custom-race flavor and racial ability text now selects enUS, deDE, frFR, esES (and esMX fallback) at runtime via GetLocale().
 - Localization is applied from CharacterCreate.lua after GlueStrings.lua so locale-specific Blizzard GlueStrings cannot erase the custom race strings.
-- No shapeshift changes. patch-J unchanged.
 
 ## Locale correction update
 
@@ -106,4 +102,40 @@ Current AzerothCore does not include `spell_learn_spell` in the standard world d
 - Added Russian, Simplified Chinese and Traditional Chinese character-creation descriptions and racial ability text.
 - Localized Mag'har racial Spell/SkillLine names and descriptions in the same client locales.
 - Added `tools/validate_locales.py` to verify CSV/DBC locale alignment.
-- Preserved the original optional patch-J unchanged.
+
+## Locale slot correction (v5.9 locales v3)
+
+- Corrected physical 3.3.5a localized-string slot order in `Faction.dbc` and `ChrRaces.dbc`.
+- Corrected custom race skill lines in `SkillLine.dbc`.
+- Corrected Mag'har racial names, subtexts, descriptions and aura descriptions in `Spell.dbc`.
+- `deDE` now occupies physical locale slot 3 and no longer reads the French text.
+- Added binary read-back validation for enUS, frFR, deDE, zhCN, zhTW, esES, esMX and ruRU.
+- Added `LOCALE-SLOTS.md` and `tools/fix_locale_slots.py` to prevent the legacy CSV header layout from reintroducing the bug.
+
+## v5.9 locales v4 - Barber and Glue localization cleanup
+
+- Removed the bundled enUS `Interface/GlueXML/GlueStrings.lua` from patch-A. The client now uses its own locale-specific stock GlueStrings again, fixing generic character-select/create buttons and deletion confirmation text being forced to English.
+- Kept Baercraft-only race descriptions/abilities localized in `CharacterCreate.lua`.
+- Synchronized Mag'har `BarberShopStyle` source data with the already Orc-derived binary records.
+- Added explicit Barber Shop validation for the four currently supported custom races.
+- High Elf barber choices inherit Blood Elf; Mag'har barber choices inherit Orc; Goblin and Worgen keep their own appearance data.
+- No future Race 15+ work is included in this maintenance release.
+
+
+## v5.9 locales v5 - Barbershop core compatibility
+
+- Added server-side barber base-race fallback validation.
+- Worgen -> Human fallback.
+- High Elf -> Blood Elf fallback.
+- Mag'har -> Orc fallback.
+- Goblin keeps its custom Goblin barber styles.
+- Real character race IDs are never changed.
+- Invalid barber style/race/gender combinations are rejected safely.
+- Requires re-applying the AzerothCore integration patch and recompiling.
+
+## Final cleanup
+- Kept documentation for removing only the optional Auberdine/Exodar taxi-route edits.
+- Added explicit custom-race team mapping in the AzerothCore integration patch (Goblin/Maghar = Horde, Worgen/High Elf = Alliance).
+- Added optional `mod-starter-guild` compatibility patch for first-login guild assignment.
+- Retained Barber Shop compatibility: Worgen -> Human, High Elf -> Blood Elf, Maghar -> Orc; Goblin keeps its own barber data.
+- Invalid barber styles are rejected instead of being applied.

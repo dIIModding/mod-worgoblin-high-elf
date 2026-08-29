@@ -1,37 +1,41 @@
-# Client layout: patch-A maintained; original patch-J preserved untouched
+# Client profiles
 
-## patch-A.MPQ (maintained source)
-`data/patch-A.MPQ/` is the maintained client source directory for this fork.
-Pack it as `patch-A.MPQ` for the WoW 3.3.5a client and copy its `DBFilesClient` DBCs to the server `Data/dbc` directory.
 
-The default A profile is:
-- custom races enabled (Goblin, Worgen, High Elf, Mag'har)
-- normal/non-ARAC race/class combinations
-- fly-capable AreaTable present so `FlyAnywhere.Enable` can be gated server-side
+## Standard profile
+Use `data/patch-A.MPQ/` and keep:
 
-### ARAC
-ARAC cannot be switched completely by server config alone because the character-creation race/class matrix is client-side DBC data.
+```ini
+ARAC.Enable = 0
+```
 
-Default / recommended:
-- leave `data/patch-A.MPQ/DBFilesClient/CharBaseInfo.dbc` as shipped
-- `ARAC.Enable = 0`
+The standard `CharBaseInfo.dbc` exposes only the intended race/class combinations.
 
-To enable ARAC:
-1. overlay `data/Optional/patch-A-ARAC-overlay/DBFilesClient/CharBaseInfo.dbc` onto `data/patch-A.MPQ/DBFilesClient/CharBaseInfo.dbc`
-2. rebuild/repack patch-A.MPQ
-3. copy that same CharBaseInfo.dbc to server `Data/dbc`
-4. set `ARAC.Enable = 1`
+## ARAC profile
+Start from the same complete `data/patch-A.MPQ/` tree and replace only:
 
-To disable ARAC again, restore the default `CharBaseInfo.dbc` from the repository and set `ARAC.Enable = 0`.
+```text
+DBFilesClient/CharBaseInfo.dbc
+```
+
+with:
+
+```text
+data/Optional/patch-A-ARAC-overlay/DBFilesClient/CharBaseInfo.dbc
+```
+
+Copy that same ARAC `CharBaseInfo.dbc` to the server `Data/dbc` directory and set:
+
+```ini
+ARAC.Enable = 1
+```
+
+ARAC cannot be toggled completely by server config alone because the character-creation race/class matrix is client-side.
 
 ## Fly Anywhere
-`patch-A` intentionally contains the fly-capable AreaTable used by the merged upstream mod. The module's server hook is the authority:
-- `FlyAnywhere.Enable = 0`: custom hook denies flying outside Outland (530) and Northrend (571), after which normal core checks still apply.
-- `FlyAnywhere.Enable = 1`: custom hook does not block other maps; the fly-capable AreaTable in A lets normal checks proceed there.
+`patch-A` carries the fly-capable `AreaTable.dbc`; `FlyAnywhere.Enable` controls whether the server permits the additional flying behavior.
 
-This design makes Fly Anywhere switchable in the server config without changing patch-J.
+## Optional Auberdine <-> Exodar taxi route
+The maintained patch includes the custom taxi route. To remove only that route, replace `TaxiPath.dbc` and `TaxiPathNode.dbc` in patch-A (and the matching server DBCs) with clean files from the same 3.3.5a client build. Do **not** replace the custom-race DBCs such as `ChrRaces.dbc`.
 
-## Original patch-J.MPQ (untouched)
-`data/Optional/patch-J.MPQ/` is preserved byte-for-byte from the upstream repository. This fork does not modify it and does not generate replacement patch-J profiles.
-
-Upstream patch-J is a rollback/compatibility patch: it contains stock-like AreaTable/Taxi DBCs, a non-ARAC CharBaseInfo and an Interface override that can hide custom races. It is therefore NOT required for the normal Baercraft setup and is not used to enable ARAC.
+## Locale UI
+Do not add a replacement `Interface/GlueXML/GlueStrings.lua` to patch-A. The client must load its own locale-specific GlueStrings so stock buttons and dialogs remain in the selected client language.

@@ -38,8 +38,6 @@ The old Eluna workaround is not required for the release behavior. C++ integrati
 
 Important limitation: the backported 3.3.5 implementation uses fixed male/female human transform models. It is not a complete Cataclysm per-character second-appearance editor. Gender is handled; a fully independent second customized human face is not claimed.
 
-## patch-J
-The original upstream `data/Optional/patch-J.MPQ/` is intentionally untouched. Normal setup uses patch-A only.
 
 ## Validation
 Before release this tree is checked with:
@@ -51,3 +49,6 @@ Additionally both integration patches were regenerated as standard `git apply` p
 ### AzerothCore spell_learn_spell compatibility
 
 Current AzerothCore does not include `spell_learn_spell` in the standard world database schema. The legacy Worgoblin SQL for that table is therefore not imported. Worgen Running Wild synchronization is handled in `src/Worgoblin.cpp`.
+
+## Optional Starter Guild compatibility
+If you use AzerothCore `mod-starter-guild`, apply `integration/mod-starter-guild-custom-races.patch` in that module before compiling. It resolves team selection through `Player::TeamIdForRace()` and clears only stale guild-field state that does not correspond to an actual guild membership before the starter-guild AddMember call.

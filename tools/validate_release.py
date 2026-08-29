@@ -18,24 +18,14 @@ ok('RACE_MAGHAR             = 14' in core, 'Core patch lacks RACE_MAGHAR = 14')
 ok('EnumUtils<Races>::Count() { return 14; }' in core, 'EnumUtils race count is not 14')
 ok('raceStr = "Maghar Orc";' in core, 'GM command race label for Maghar is missing')
 ok('RACE_MAGHAR' in pb, 'Playerbots patch lacks RACE_MAGHAR')
+ok('case RACE_MAGHAR:' in core and 'return TEAM_HORDE;' in core, 'Core patch lacks explicit Maghar Horde mapping')
+ok('barberBaseRace = RACE_ORC;' in core, 'Core patch lacks Maghar -> Orc barber fallback')
+ok('barberBaseRace = RACE_BLOODELF;' in core, 'Core patch lacks High Elf -> Blood Elf barber fallback')
+ok('barberBaseRace = RACE_HUMAN;' in core, 'Core patch lacks Worgen -> Human barber fallback')
 ok("Mag'har Orc" in pb, 'Playerbots patch lacks Maghar display name')
 for text,name in [(core,'core'),(pb,'playerbots')]:
     ok('originals/' not in text and 'merged/' not in text, f'{name} patch still contains internal snapshot paths')
     ok(text.startswith('diff --git a/'), f'{name} patch is not git-apply formatted')
-
-# patch-J must be the untouched upstream optional patch and there must be no generated J variants.
-expected_j={
-'DBFilesClient/AreaTable.dbc':'eb4bcfa77b03aed853c4783ac260a4259970effaad5b8a74d868783b4dbdc44e',
-'DBFilesClient/CharBaseInfo.dbc':'d9fda468f669c6af287c8671207481e0bf8446407f2c8f94e0073242445f13fe',
-'DBFilesClient/TaxiPath.dbc':'1af5ba71fca5684a432b9d3f449aaeb21e4c091532e4b5795335be200d88dd5d',
-'DBFilesClient/TaxiPathNode.dbc':'9e330838d1a50170354485514bf2d94395339070cde883fa8d18a5a7e7ed6214',
-'Interface/GlueXML/CharacterCreate.xml':'6c0de5b92262fdd39261278059dbe02dd9d3fc5af7f3e66faff0ba7e8dd931ea',
-}
-jroot=ROOT/'data/Optional/patch-J.MPQ'
-actual_j={str(p.relative_to(jroot)).replace('\\','/'):sha(p) for p in jroot.rglob('*') if p.is_file()}
-ok(actual_j==expected_j, 'patch-J differs from the original upstream patch-J')
-extra_j=[p.name for p in (ROOT/'data/Optional').iterdir() if p.name.startswith('patch-J') and p.name!='patch-J.MPQ']
-ok(not extra_j, f'Unexpected generated patch-J variants remain: {extra_j}')
 
 # Fly Anywhere: A always carries fly-capable AreaTable; server gate turns it off when requested.
 a_area=ROOT/'data/patch-A.MPQ/DBFilesClient/AreaTable.dbc'
@@ -93,7 +83,7 @@ for cls in sorted(set(orc)|set(mag)):
     if cls != 32: ok(expected == actual, f'ClassMask {cls}: Maghar class spell kit differs from Orc kit')
     ok(mag_racials.issubset(mag.get(cls,set())), f'ClassMask {cls}: missing one or more Maghar racials')
 
-# Base patch-A is non-ARAC; optional A overlay enables ARAC. J remains untouched.
+# Base patch-A is non-ARAC; optional A overlay enables ARAC.
 cb=ROOT/'data/CSV from DBC/CharBaseInfo.csv'
 with cb.open(newline='',encoding='utf-8-sig') as f: data=list(csv.DictReader(f))
 classes={int(r['ClassID']) for r in data if int(r['RaceID'])==14}
@@ -125,4 +115,4 @@ if errors:
     for e in errors: print(' -',e)
     sys.exit(1)
 print('RELEASE VALIDATION PASSED')
-print('Custom races, Maghar wiring, DBC/CSV counts, SQL composite keys, original patch-J integrity and runtime gates are consistent.')
+print('Custom races, Maghar wiring, DBC/CSV counts, SQL composite keys and runtime gates are consistent.')

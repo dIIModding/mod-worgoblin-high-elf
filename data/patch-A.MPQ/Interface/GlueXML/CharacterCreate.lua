@@ -3,8 +3,9 @@ MAX_RACES = 14;
 
 
 -- Baercraft custom-race localization.
--- Keep this in CharacterCreate.lua (loaded after GlueStrings.lua) so the
--- custom strings are available for every supported client locale.
+-- Keep this in CharacterCreate.lua. The stock client loads its own localized
+-- GlueStrings.lua first; patch-A intentionally does not override that file.
+-- Only Baercraft custom-race strings are supplied here at runtime.
 local BAERCRAFT_LOCALE = GetLocale and GetLocale() or "enUS";
 local BAERCRAFT_CUSTOM_TEXT = {
     enUS = {
