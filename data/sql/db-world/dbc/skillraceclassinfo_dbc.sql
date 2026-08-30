@@ -55,3 +55,7 @@ REPLACE INTO `skillraceclassinfo_dbc` (`ID`, `SkillID`, `RaceMask`, `ClassMask`,
 
 -- Skill 173 (SKILL_DAGGERS) - matches pattern from playercreateinfo_skills (735,1293,173,0)
 (1004, 173, 8191, 1293, 128, 0, 0, 0); -- Allow daggers for all races, class mask 1293 (Warrior, Hunter, Rogue, Warlock, Druid)
+
+/* Maghar inherits Orc race validity for weapon/armor/profession skills. */
+UPDATE `skillraceclassinfo_dbc` SET `RaceMask` = `RaceMask` | 8192 WHERE (`RaceMask` & 2) <> 0;
+REPLACE INTO `skillraceclassinfo_dbc` (`ID`,`SkillID`,`RaceMask`,`ClassMask`,`Flags`,`MinLevel`,`SkillTierID`,`SkillCostIndex`) VALUES (1141,792,8192,1535,1170,0,0,0);

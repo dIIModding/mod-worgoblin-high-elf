@@ -1,7 +1,8 @@
 DELETE FROM `chrraces_dbc` WHERE `ID` IN (
 	9, -- Delete existing race 9 (if any)
 	12, -- Delete existing race 12 (if any)
-	13 -- Delete existing race 13 (if any)
+	13, -- Delete existing race 13 (if any)
+	14 -- Delete existing race 14 (Maghar)
 );
 INSERT INTO `chrraces_dbc` (
 	`ID`, -- Primary key (referenced by many DBCs and tables)
@@ -96,7 +97,7 @@ INSERT INTO `chrraces_dbc` (
 	NULL, -- Name_Lang_enCN
 	'地精', -- Name_Lang_zhCN
 	NULL, -- Name_Lang_enTW
-	'地精', -- Name_Lang_zhTW
+	'哥布林', -- Name_Lang_zhTW
 	'Goblin', -- Name_Lang_esES
 	'Goblin', -- Name_Lang_esMX
 	'Гоблин', -- Name_Lang_ruRU
@@ -231,15 +232,15 @@ INSERT INTO `chrraces_dbc` (
 	'High Elf', -- Name_Lang_enUS
 	'High Elf', -- Name_Lang_enGB
 	'하이 엘프', -- Name_Lang_koKR
-	'Elfe haut', -- Name_Lang_frFR
+	'Haut-elfe', -- Name_Lang_frFR
 	'Hochelf', -- Name_Lang_deDE
 	NULL, -- Name_Lang_enCN
-	'高精灵', -- Name_Lang_zhCN
+	'高等精灵', -- Name_Lang_zhCN
 	NULL, -- Name_Lang_enTW
-	'高精靈', -- Name_Lang_zhTW
-	'Elfo alto', -- Name_Lang_esES
-	'Elfo alto', -- Name_Lang_esMX
-	'Кел’Дорей', -- Name_Lang_ruRU
+	'高等精靈', -- Name_Lang_zhTW
+	'Alto elfo', -- Name_Lang_esES
+	'Alto elfo', -- Name_Lang_esMX
+	'Высший эльф', -- Name_Lang_ruRU
 	NULL, -- Name_Lang_ptPT
 	NULL, -- Name_Lang_ptBR
 	NULL, -- Name_Lang_itIT
@@ -248,15 +249,15 @@ INSERT INTO `chrraces_dbc` (
 	NULL, -- Name_Female_Lang_enUS
 	NULL, -- Name_Female_Lang_enGB
 	NULL, -- Name_Female_Lang_koKR
-	'Elfe haute', -- Name_Female_Lang_frFR
+	'Haute-elfe', -- Name_Female_Lang_frFR
 	'Hochelfe', -- Name_Female_Lang_deDE
 	NULL, -- Name_Female_Lang_enCN
 	NULL, -- Name_Female_Lang_zhCN
 	NULL, -- Name_Female_Lang_enTW
     NULL, -- Name_Female_Lang_zhTW
-	'Elfa alta', -- Name_Female_Lang_esES
-	'Elfa alta', -- Name_Female_Lang_esMX
-	'Кел’Дорейка', -- Name_Female_Lang_ruRU
+	'Alta elfa', -- Name_Female_Lang_esES
+	'Alta elfa', -- Name_Female_Lang_esMX
+	'Высшая эльфийка', -- Name_Female_Lang_ruRU
 	NULL, -- Name_Female_Lang_ptPT
 	NULL, -- Name_Female_Lang_ptBR
 	NULL, -- Name_Female_Lang_itIT
@@ -265,15 +266,15 @@ INSERT INTO `chrraces_dbc` (
 	NULL, -- Name_Male_Lang_enUS
 	NULL, -- Name_Male_Lang_enGB
 	NULL, -- Name_Male_Lang_koKR
-	'Elfe haut', -- Name_Male_Lang_frFR
+	'Haut-elfe', -- Name_Male_Lang_frFR
 	'Hochelf', -- Name_Male_Lang_deDE
 	NULL, -- Name_Male_Lang_enCN
 	NULL, -- Name_Male_Lang_zhCN
 	NULL, -- Name_Male_Lang_enTW
 	NULL, -- Name_Male_Lang_zhTW
-	'Elfo alto', -- Name_Male_Lang_esES
-	'Elfo alto', -- Name_Male_Lang_esMX
-	'Кел’Дорей', -- Name_Male_Lang_ruRU
+	'Alto elfo', -- Name_Male_Lang_esES
+	'Alto elfo', -- Name_Male_Lang_esMX
+	'Высший эльф', -- Name_Male_Lang_ruRU
 	NULL, -- Name_Male_Lang_ptPT
 	NULL, -- Name_Male_Lang_ptBR
 	NULL, -- Name_Male_Lang_itIT
@@ -283,4 +284,74 @@ INSERT INTO `chrraces_dbc` (
 	'EARRINGS', -- FacialHairCustomization_2
 	'NORMAL', -- HairCustomization
 	0 -- Required_Expansion
+), (
+	14,
+	12,
+	2,
+	4141,
+	51,
+	52,
+	'Or',
+	1,
+	7,
+	15007,
+	1096,
+	'Maghar',
+	21,
+	1,
+	'Mag''har Orc',
+	'Mag''har Orc',
+	'마가르 오크',
+	'Orc mag''har',
+	'Mag''har-Orc',
+	NULL,
+	'玛格汉兽人',
+	NULL,
+	'瑪格哈獸人',
+	'Orco Mag''har',
+	'Orco Mag''har',
+	'Орк маг''хар',
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	16712190,
+	NULL,
+	NULL,
+	NULL,
+	'Orque mag''hare',
+	'Mag''har-Orcin',
+	NULL,
+	'玛格汉兽人',
+	NULL,
+	'瑪格哈獸人',
+	'Orca Mag''har',
+	'Orca Mag''har',
+	'Орчиха маг''хар',
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	16712172,
+	'Mag''har Orc',
+	'Mag''har Orc',
+	NULL,
+	'Orc mag''har',
+	'Mag''har-Orc',
+	NULL,
+	'玛格汉兽人',
+	NULL,
+	'瑪格哈獸人',
+	'Orco Mag''har',
+	'Orco Mag''har',
+	'Орк маг''хар',
+	NULL,
+	NULL,
+	NULL,
+	NULL,
+	16712172,
+	'NORMAL',
+	'PIERCINGS',
+	'NORMAL',
+	0
 );

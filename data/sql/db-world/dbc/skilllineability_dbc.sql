@@ -1038,3 +1038,11 @@ REPLACE INTO `skilllineability_dbc` (`ID`, `SkillLine`, `Spell`, `RaceMask`, `Cl
 	0, -- Spell: CharacterPoints_1
 	0 -- CharacterPoints_2
 );
+
+/* Maghar racial abilities and language eligibility. */
+UPDATE `skilllineability_dbc` SET `RaceMask` = `RaceMask` | 8192 WHERE (`RaceMask` & 2) <> 0 AND `SkillLine` = 109;
+REPLACE INTO `skilllineability_dbc` (`ID`,`SkillLine`,`Spell`,`RaceMask`,`ClassMask`,`ExcludeRace`,`ExcludeClass`,`MinSkillLineRank`,`SupercededBySpell`,`AcquireMethod`,`TrivialSkillLineRankHigh`,`TrivialSkillLineRankLow`,`CharacterPoints_1`,`CharacterPoints_2`) VALUES
+(31459,792,110001,8192,0,0,0,0,0,2,0,0,0,0),
+(31460,792,110002,8192,0,0,0,0,0,2,0,0,0,0),
+(31461,792,110003,8192,0,0,0,0,0,2,0,0,0,0),
+(31462,792,110004,8192,0,0,0,0,0,2,0,0,0,0);

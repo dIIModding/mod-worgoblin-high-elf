@@ -35,7 +35,6 @@
 (6, 1, 73, 78, 0), -- Heroic Strike (SpecialA: Battle Stance)
 (6, 1, 84, 6603, 0), -- Auto Attack (SpecialB: Defensive Stance)
 (6, 1, 96, 6603, 0), -- Auto Attack (SpecialC: Berserker Stance)
-(6, 1, 73, 78, 0), -- Heroic Strike (SpecialA: Battle Stance)
 (6, 1, 74, 20549, 0), -- War Stomp (SpecialA: Battle Stance)
 -- Gnome Warrior
 (7, 1, 72, 6603, 0), -- Auto Attack (SpecialA: Battle Stance)
@@ -726,3 +725,8 @@
 (13, 11, 1, 5185, 0), -- Healing Touch
 (13, 11, 2, 110005, 0), -- Quel’dorei Meditation
 (13, 11, 74, 110005, 0); -- Quel’dorei Meditation (SpecialA: Bear Form)
+
+
+/* Maghar action bars: inherit Orc class actions; racial spell itself is taught below. */
+INSERT IGNORE INTO `playercreateinfo_action` (`race`,`class`,`button`,`action`,`type`)
+SELECT 14, `class`, `button`, `action`, `type` FROM `playercreateinfo_action` WHERE `race` = 2 AND `action` NOT IN (20572,20573,20574,21563,33697,33702);

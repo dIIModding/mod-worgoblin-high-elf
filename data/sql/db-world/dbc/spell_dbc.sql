@@ -7260,72 +7260,72 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	0, -- ActiveIconID
 	0, -- SpellPriority
 	'Ancestral Call', -- Name_Lang_enUS
-	'', -- Name_Lang_enGB
-	'', -- Name_Lang_koKR
-	'', -- Name_Lang_frFR
-	'', -- Name_Lang_deDE
-	'', -- Name_Lang_enCN
-	'', -- Name_Lang_zhCN
-	'', -- Name_Lang_enTW
-	'', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Ancestral Call', -- Name_Lang_enGB
+	'Ancestral Call', -- Name_Lang_koKR
+	'Appel ancestral', -- Name_Lang_frFR
+	'Ruf der Ahnen', -- Name_Lang_deDE
+	'Ancestral Call', -- Name_Lang_enCN
+	'先祖召唤', -- Name_Lang_zhCN
+	'Ancestral Call', -- Name_Lang_enTW
+	'先祖召喚', -- Name_Lang_zhTW
+	'Llamada ancestral', -- Name_Lang_esES
+	'Llamada ancestral', -- Name_Lang_esMX
+	'Зов предков', -- Name_Lang_ruRU
+	'Ancestral Call', -- Name_Lang_ptPT
+	'Ancestral Call', -- Name_Lang_ptBR
+	'Ancestral Call', -- Name_Lang_itIT
+	'Ancestral Call', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
 	'Racial', -- NameSubtext_Lang_enUS
-	'', -- NameSubtext_Lang_enGB
-	'', -- NameSubtext_Lang_koKR
-	'', -- NameSubtext_Lang_frFR
-	'', -- NameSubtext_Lang_deDE
-	'', -- NameSubtext_Lang_enCN
-	'', -- NameSubtext_Lang_zhCN
-	'', -- NameSubtext_Lang_enTW
-	'', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial', -- NameSubtext_Lang_ptPT
+	'Racial', -- NameSubtext_Lang_ptBR
+	'Racial', -- NameSubtext_Lang_itIT
+	'Racial', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Calls upon the strength of your uncorrupted ancestors,  increasing your attack power by $s1 and your spell damage by $s2. Lasts $d.', -- Description_Lang_enUS
-	'', -- Description_Lang_enGB
-	'', -- Description_Lang_koKR
-	'', -- Description_Lang_frFR
-	'', -- Description_Lang_deDE
-	'', -- Description_Lang_enCN
-	'', -- Description_Lang_zhCN
-	'', -- Description_Lang_enTW
-	'', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_enUS
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_enGB
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_koKR
+	'Invoque la force de vos ancêtres demeurés incorrompus, augmentant brièvement votre puissance d''attaque et vos dégâts des sorts.', -- Description_Lang_frFR
+	'Ruft die Kraft Eurer unverdorbenen Ahnen an und erhöht für kurze Zeit Eure Angriffskraft und Euren Zauberschaden.', -- Description_Lang_deDE
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_enCN
+	'召唤未受腐化的先祖之力，在短时间内提高你的攻击强度和法术伤害。', -- Description_Lang_zhCN
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_enTW
+	'召喚未受腐化的先祖之力，在短時間內提高你的攻擊強度和法術傷害。', -- Description_Lang_zhTW
+	'Invoca la fuerza de tus ancestros incorruptos y aumenta durante un breve periodo tu poder de ataque y el daño de tus hechizos.', -- Description_Lang_esES
+	'Invoca la fuerza de tus ancestros incorruptos y aumenta durante un breve periodo tu poder de ataque y el daño de tus hechizos.', -- Description_Lang_esMX
+	'Призывает силу ваших неосквернённых предков, на короткое время повышая силу атаки и урон от заклинаний.', -- Description_Lang_ruRU
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_ptPT
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_ptBR
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_itIT
+	'Calls upon the strength of your uncorrupted ancestors, increasing your attack power and spell damage for a short time.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
 	'Attack power and spell damage increased.', -- AuraDescription_Lang_enUS
-	'', -- AuraDescription_Lang_enGB
-	'', -- AuraDescription_Lang_koKR
-	'', -- AuraDescription_Lang_frFR
-	'', -- AuraDescription_Lang_deDE
-	'', -- AuraDescription_Lang_enCN
-	'', -- AuraDescription_Lang_zhCN
-	'', -- AuraDescription_Lang_enTW
-	'', -- AuraDescription_Lang_zhTW
-	'', -- AuraDescription_Lang_esES
-	'', -- AuraDescription_Lang_esMX
-	'', -- AuraDescription_Lang_ruRU
-	'', -- AuraDescription_Lang_ptPT
-	'', -- AuraDescription_Lang_ptBR
-	'', -- AuraDescription_Lang_itIT
-	'', -- AuraDescription_Lang_Unk
+	'Attack power and spell damage increased.', -- AuraDescription_Lang_enGB
+	'Attack power and spell damage increased.', -- AuraDescription_Lang_koKR
+	'Puissance d''attaque et dégâts des sorts augmentés.', -- AuraDescription_Lang_frFR
+	'Angriffskraft und Zauberschaden erhöht.', -- AuraDescription_Lang_deDE
+	'Attack power and spell damage increased.', -- AuraDescription_Lang_enCN
+	'攻击强度和法术伤害提高。', -- AuraDescription_Lang_zhCN
+	'Attack power and spell damage increased.', -- AuraDescription_Lang_enTW
+	'攻擊強度和法術傷害提高。', -- AuraDescription_Lang_zhTW
+	'Poder de ataque y daño con hechizos aumentados.', -- AuraDescription_Lang_esES
+	'Poder de ataque y daño con hechizos aumentados.', -- AuraDescription_Lang_esMX
+	'Сила атаки и урон от заклинаний повышены.', -- AuraDescription_Lang_ruRU
+	'Attack power and spell damage increased.', -- AuraDescription_Lang_ptPT
+	'Attack power and spell damage increased.', -- AuraDescription_Lang_ptBR
+	'Attack power and spell damage increased.', -- AuraDescription_Lang_itIT
+	'Attack power and spell damage increased.', -- AuraDescription_Lang_Unk
 	16712190, -- AuraDescription_Lang_Mask
 	0, -- ManaCostPct
 	0, -- StartRecoveryCategory
@@ -7496,55 +7496,55 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	0, -- ActiveIconID
 	0, -- SpellPriority
 	'Savage Blood', -- Name_Lang_enUS
-	'', -- Name_Lang_enGB
-	'', -- Name_Lang_koKR
-	'', -- Name_Lang_frFR
-	'', -- Name_Lang_deDE
-	'', -- Name_Lang_enCN
-	'', -- Name_Lang_zhCN
-	'', -- Name_Lang_enTW
-	'', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Savage Blood', -- Name_Lang_enGB
+	'Savage Blood', -- Name_Lang_koKR
+	'Sang sauvage', -- Name_Lang_frFR
+	'Unverdorbenes Blut', -- Name_Lang_deDE
+	'Savage Blood', -- Name_Lang_enCN
+	'野性之血', -- Name_Lang_zhCN
+	'Savage Blood', -- Name_Lang_enTW
+	'野性之血', -- Name_Lang_zhTW
+	'Sangre salvaje', -- Name_Lang_esES
+	'Sangre salvaje', -- Name_Lang_esMX
+	'Дикая кровь', -- Name_Lang_ruRU
+	'Savage Blood', -- Name_Lang_ptPT
+	'Savage Blood', -- Name_Lang_ptBR
+	'Savage Blood', -- Name_Lang_itIT
+	'Savage Blood', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
 	'Racial', -- NameSubtext_Lang_enUS
-	'', -- NameSubtext_Lang_enGB
-	'', -- NameSubtext_Lang_koKR
-	'', -- NameSubtext_Lang_frFR
-	'', -- NameSubtext_Lang_deDE
-	'', -- NameSubtext_Lang_enCN
-	'', -- NameSubtext_Lang_zhCN
-	'', -- NameSubtext_Lang_enTW
-	'', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial Passive', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial Passive', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial Passive', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial Passive', -- NameSubtext_Lang_ptPT
+	'Racial Passive', -- NameSubtext_Lang_ptBR
+	'Racial Passive', -- NameSubtext_Lang_itIT
+	'Racial Passive', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Your untainted blood grants a $s1% chance to resist Curse,  Disease and Poison effects.', -- Description_Lang_enUS
-	'', -- Description_Lang_enGB
-	'', -- Description_Lang_koKR
-	'', -- Description_Lang_frFR
-	'', -- Description_Lang_deDE
-	'', -- Description_Lang_enCN
-	'', -- Description_Lang_zhCN
-	'', -- Description_Lang_enTW
-	'', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_enUS
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_enGB
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_koKR
+	'Votre sang demeuré pur augmente vos chances de résister aux effets de malédiction, de maladie et de poison.', -- Description_Lang_frFR
+	'Euer unverdorbenes Blut gewährt Euch eine zusätzliche Chance, Fluch-, Krankheits- und Gifteffekten zu widerstehen.', -- Description_Lang_deDE
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_enCN
+	'你未受污染的血脉使你更有可能抵抗诅咒、疾病和中毒效果。', -- Description_Lang_zhCN
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_enTW
+	'你未受污染的血脈使你更有可能抵抗詛咒、疾病和中毒效果。', -- Description_Lang_zhTW
+	'Tu sangre incorrupta aumenta tu probabilidad de resistir efectos de maldición, enfermedad y veneno.', -- Description_Lang_esES
+	'Tu sangre incorrupta aumenta tu probabilidad de resistir efectos de maldición, enfermedad y veneno.', -- Description_Lang_esMX
+	'Ваша неосквернённая кровь повышает вероятность сопротивления проклятиям, болезням и ядам.', -- Description_Lang_ruRU
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_ptPT
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_ptBR
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_itIT
+	'Your untainted blood grants an additional chance to resist Curse, Disease and Poison effects.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
 	'', -- AuraDescription_Lang_enUS
 	'', -- AuraDescription_Lang_enGB
@@ -7732,55 +7732,55 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	0, -- ActiveIconID
 	0, -- SpellPriority
 	'Sympathetic Vigor', -- Name_Lang_enUS
-	'', -- Name_Lang_enGB
-	'', -- Name_Lang_koKR
-	'', -- Name_Lang_frFR
-	'', -- Name_Lang_deDE
-	'', -- Name_Lang_enCN
-	'', -- Name_Lang_zhCN
-	'', -- Name_Lang_enTW
-	'', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Sympathetic Vigor', -- Name_Lang_enGB
+	'Sympathetic Vigor', -- Name_Lang_koKR
+	'Vigueur alliée', -- Name_Lang_frFR
+	'Verbündete Vitalität', -- Name_Lang_deDE
+	'Sympathetic Vigor', -- Name_Lang_enCN
+	'共鸣活力', -- Name_Lang_zhCN
+	'Sympathetic Vigor', -- Name_Lang_enTW
+	'共鳴活力', -- Name_Lang_zhTW
+	'Vigor afín', -- Name_Lang_esES
+	'Vigor afín', -- Name_Lang_esMX
+	'Родственная стойкость', -- Name_Lang_ruRU
+	'Sympathetic Vigor', -- Name_Lang_ptPT
+	'Sympathetic Vigor', -- Name_Lang_ptBR
+	'Sympathetic Vigor', -- Name_Lang_itIT
+	'Sympathetic Vigor', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
 	'Racial', -- NameSubtext_Lang_enUS
-	'', -- NameSubtext_Lang_enGB
-	'', -- NameSubtext_Lang_koKR
-	'', -- NameSubtext_Lang_frFR
-	'', -- NameSubtext_Lang_deDE
-	'', -- NameSubtext_Lang_enCN
-	'', -- NameSubtext_Lang_zhCN
-	'', -- NameSubtext_Lang_enTW
-	'', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial Passive', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial Passive', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial Passive', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial Passive', -- NameSubtext_Lang_ptPT
+	'Racial Passive', -- NameSubtext_Lang_ptBR
+	'Racial Passive', -- NameSubtext_Lang_itIT
+	'Racial Passive', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Your bond with the wilds of Draenor increases your pet’s maximum health by $s1%.', -- Description_Lang_enUS
-	'', -- Description_Lang_enGB
-	'', -- Description_Lang_koKR
-	'', -- Description_Lang_frFR
-	'', -- Description_Lang_deDE
-	'', -- Description_Lang_enCN
-	'', -- Description_Lang_zhCN
-	'', -- Description_Lang_enTW
-	'', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_enUS
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_enGB
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_koKR
+	'Votre lien avec les terres sauvages de Draenor augmente les points de vie maximum de votre familier.', -- Description_Lang_frFR
+	'Eure Verbundenheit mit der Wildnis Draenors erhöht die maximale Gesundheit Eures Begleiters.', -- Description_Lang_deDE
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_enCN
+	'你与德拉诺荒野的联系提高了宠物的最大生命值。', -- Description_Lang_zhCN
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_enTW
+	'你與德拉諾荒野的聯繫提高了寵物的最大生命值。', -- Description_Lang_zhTW
+	'Tu vínculo con las tierras salvajes de Draenor aumenta la salud máxima de tu mascota.', -- Description_Lang_esES
+	'Tu vínculo con las tierras salvajes de Draenor aumenta la salud máxima de tu mascota.', -- Description_Lang_esMX
+	'Ваша связь с дикой природой Дренора увеличивает максимальный запас здоровья питомца.', -- Description_Lang_ruRU
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_ptPT
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_ptBR
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_itIT
+	'Your bond with the wilds of Draenor increases your pet maximum health.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
 	'', -- AuraDescription_Lang_enUS
 	'', -- AuraDescription_Lang_enGB
@@ -7968,55 +7968,55 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	0, -- ActiveIconID
 	0, -- SpellPriority
 	'Unwavering Will', -- Name_Lang_enUS
-	'', -- Name_Lang_enGB
-	'', -- Name_Lang_koKR
-	'', -- Name_Lang_frFR
-	'', -- Name_Lang_deDE
-	'', -- Name_Lang_enCN
-	'', -- Name_Lang_zhCN
-	'', -- Name_Lang_enTW
-	'', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Unwavering Will', -- Name_Lang_enGB
+	'Unwavering Will', -- Name_Lang_koKR
+	'Volonté inébranlable', -- Name_Lang_frFR
+	'Unerschütterlicher Wille', -- Name_Lang_deDE
+	'Unwavering Will', -- Name_Lang_enCN
+	'坚定意志', -- Name_Lang_zhCN
+	'Unwavering Will', -- Name_Lang_enTW
+	'堅定意志', -- Name_Lang_zhTW
+	'Voluntad inquebrantable', -- Name_Lang_esES
+	'Voluntad inquebrantable', -- Name_Lang_esMX
+	'Непоколебимая воля', -- Name_Lang_ruRU
+	'Unwavering Will', -- Name_Lang_ptPT
+	'Unwavering Will', -- Name_Lang_ptBR
+	'Unwavering Will', -- Name_Lang_itIT
+	'Unwavering Will', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
 	'Racial', -- NameSubtext_Lang_enUS
-	'', -- NameSubtext_Lang_enGB
-	'', -- NameSubtext_Lang_koKR
-	'', -- NameSubtext_Lang_frFR
-	'', -- NameSubtext_Lang_deDE
-	'', -- NameSubtext_Lang_enCN
-	'', -- NameSubtext_Lang_zhCN
-	'', -- NameSubtext_Lang_enTW
-	'', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial Passive', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial Passive', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial Passive', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial Passive', -- NameSubtext_Lang_ptPT
+	'Racial Passive', -- NameSubtext_Lang_ptBR
+	'Racial Passive', -- NameSubtext_Lang_itIT
+	'Racial Passive', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Your unbroken spirit reduces the duration of Stun effects by an additional $s1%.', -- Description_Lang_enUS
-	'', -- Description_Lang_enGB
-	'', -- Description_Lang_koKR
-	'', -- Description_Lang_frFR
-	'', -- Description_Lang_deDE
-	'', -- Description_Lang_enCN
-	'', -- Description_Lang_zhCN
-	'', -- Description_Lang_enTW
-	'', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enUS
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enGB
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_koKR
+	'Votre esprit indomptable réduit davantage la durée des effets d''étourdissement.', -- Description_Lang_frFR
+	'Euer unbeugsamer Geist verringert zusätzlich die Dauer von Betäubungseffekten.', -- Description_Lang_deDE
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enCN
+	'你不屈的意志进一步缩短昏迷效果的持续时间。', -- Description_Lang_zhCN
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enTW
+	'你不屈的意志進一步縮短昏迷效果的持續時間。', -- Description_Lang_zhTW
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esES
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esMX
+	'Ваш несгибаемый дух дополнительно сокращает длительность эффектов оглушения.', -- Description_Lang_ruRU
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptPT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptBR
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_itIT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
 	'', -- AuraDescription_Lang_enUS
 	'', -- AuraDescription_Lang_enGB
@@ -8205,58 +8205,58 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	47, -- SpellIconID
 	0, -- ActiveIconID
 	0, -- SpellPriority
-	'Quel’dorei Meditation', -- Name_Lang_enUS
-	'', -- Name_Lang_enGB
-	'', -- Name_Lang_koKR
-	'', -- Name_Lang_frFR
-	'', -- Name_Lang_deDE
-	'', -- Name_Lang_enCN
-	'', -- Name_Lang_zhCN
-	'', -- Name_Lang_enTW
-	'', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Unwavering Will', -- Name_Lang_enUS
+	'Unwavering Will', -- Name_Lang_enGB
+	'Unwavering Will', -- Name_Lang_koKR
+	'Volonté inébranlable', -- Name_Lang_frFR
+	'Unerschütterlicher Wille', -- Name_Lang_deDE
+	'Unwavering Will', -- Name_Lang_enCN
+	'坚定意志', -- Name_Lang_zhCN
+	'Unwavering Will', -- Name_Lang_enTW
+	'堅定意志', -- Name_Lang_zhTW
+	'Voluntad inquebrantable', -- Name_Lang_esES
+	'Voluntad inquebrantable', -- Name_Lang_esMX
+	'Непоколебимая воля', -- Name_Lang_ruRU
+	'Unwavering Will', -- Name_Lang_ptPT
+	'Unwavering Will', -- Name_Lang_ptBR
+	'Unwavering Will', -- Name_Lang_itIT
+	'Unwavering Will', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
 	'Racial', -- NameSubtext_Lang_enUS
-	'', -- NameSubtext_Lang_enGB
-	'', -- NameSubtext_Lang_koKR
-	'', -- NameSubtext_Lang_frFR
-	'', -- NameSubtext_Lang_deDE
-	'', -- NameSubtext_Lang_enCN
-	'', -- NameSubtext_Lang_zhCN
-	'', -- NameSubtext_Lang_enTW
-	'', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial Passive', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial Passive', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial Passive', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial Passive', -- NameSubtext_Lang_ptPT
+	'Racial Passive', -- NameSubtext_Lang_ptBR
+	'Racial Passive', -- NameSubtext_Lang_itIT
+	'Racial Passive', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Focus your mind in quiet meditation,  restoring 10% of your maximum mana,  20 rage,  or 50 energy over $d,  depending on your primary resource.', -- Description_Lang_enUS
-	'', -- Description_Lang_enGB
-	'', -- Description_Lang_koKR
-	'', -- Description_Lang_frFR
-	'', -- Description_Lang_deDE
-	'', -- Description_Lang_enCN
-	'', -- Description_Lang_zhCN
-	'', -- Description_Lang_enTW
-	'', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enUS
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enGB
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_koKR
+	'Votre esprit indomptable réduit davantage la durée des effets d''étourdissement.', -- Description_Lang_frFR
+	'Euer unbeugsamer Geist verringert zusätzlich die Dauer von Betäubungseffekten.', -- Description_Lang_deDE
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enCN
+	'你不屈的意志进一步缩短昏迷效果的持续时间。', -- Description_Lang_zhCN
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enTW
+	'你不屈的意志進一步縮短昏迷效果的持續時間。', -- Description_Lang_zhTW
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esES
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esMX
+	'Ваш несгибаемый дух дополнительно сокращает длительность эффектов оглушения.', -- Description_Lang_ruRU
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptPT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptBR
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_itIT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
-	'Meditating,  restoring mana,  rage,  or energy.', -- AuraDescription_Lang_enUS
+	'', -- AuraDescription_Lang_enUS
 	'', -- AuraDescription_Lang_enGB
 	'', -- AuraDescription_Lang_koKR
 	'', -- AuraDescription_Lang_frFR
@@ -8441,56 +8441,56 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	112, -- SpellIconID
 	0, -- ActiveIconID
 	0, -- SpellPriority
-	'Swiftness of the Rangers', -- Name_Lang_enUS
-	'', -- Name_Lang_enGB
-	'', -- Name_Lang_koKR
-	'', -- Name_Lang_frFR
-	'', -- Name_Lang_deDE
-	'', -- Name_Lang_enCN
-	'', -- Name_Lang_zhCN
-	'', -- Name_Lang_enTW
-	'', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Unwavering Will', -- Name_Lang_enUS
+	'Unwavering Will', -- Name_Lang_enGB
+	'Unwavering Will', -- Name_Lang_koKR
+	'Volonté inébranlable', -- Name_Lang_frFR
+	'Unerschütterlicher Wille', -- Name_Lang_deDE
+	'Unwavering Will', -- Name_Lang_enCN
+	'坚定意志', -- Name_Lang_zhCN
+	'Unwavering Will', -- Name_Lang_enTW
+	'堅定意志', -- Name_Lang_zhTW
+	'Voluntad inquebrantable', -- Name_Lang_esES
+	'Voluntad inquebrantable', -- Name_Lang_esMX
+	'Непоколебимая воля', -- Name_Lang_ruRU
+	'Unwavering Will', -- Name_Lang_ptPT
+	'Unwavering Will', -- Name_Lang_ptBR
+	'Unwavering Will', -- Name_Lang_itIT
+	'Unwavering Will', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
-	'Racial Passive', -- NameSubtext_Lang_enUS
-	'', -- NameSubtext_Lang_enGB
-	'', -- NameSubtext_Lang_koKR
-	'', -- NameSubtext_Lang_frFR
-	'', -- NameSubtext_Lang_deDE
-	'', -- NameSubtext_Lang_enCN
-	'', -- NameSubtext_Lang_zhCN
-	'', -- NameSubtext_Lang_enTW
-	'', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enUS
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial Passive', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial Passive', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial Passive', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial Passive', -- NameSubtext_Lang_ptPT
+	'Racial Passive', -- NameSubtext_Lang_ptBR
+	'Racial Passive', -- NameSubtext_Lang_itIT
+	'Racial Passive', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Agility increased by $s1%.', -- Description_Lang_enUS
-	'', -- Description_Lang_enGB
-	'', -- Description_Lang_koKR
-	'', -- Description_Lang_frFR
-	'', -- Description_Lang_deDE
-	'', -- Description_Lang_enCN
-	'', -- Description_Lang_zhCN
-	'', -- Description_Lang_enTW
-	'', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enUS
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enGB
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_koKR
+	'Votre esprit indomptable réduit davantage la durée des effets d''étourdissement.', -- Description_Lang_frFR
+	'Euer unbeugsamer Geist verringert zusätzlich die Dauer von Betäubungseffekten.', -- Description_Lang_deDE
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enCN
+	'你不屈的意志进一步缩短昏迷效果的持续时间。', -- Description_Lang_zhCN
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enTW
+	'你不屈的意志進一步縮短昏迷效果的持續時間。', -- Description_Lang_zhTW
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esES
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esMX
+	'Ваш несгибаемый дух дополнительно сокращает длительность эффектов оглушения.', -- Description_Lang_ruRU
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptPT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptBR
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_itIT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
 	'', -- AuraDescription_Lang_enUS
 	'', -- AuraDescription_Lang_enGB
@@ -8677,58 +8677,58 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	47, -- SpellIconID
 	0, -- ActiveIconID
 	0, -- SpellPriority
-	'Quel’dorei Meditation', -- Name_Lang_enUS
-	'', -- Name_Lang_enGB
-	'', -- Name_Lang_koKR
-	'', -- Name_Lang_frFR
-	'', -- Name_Lang_deDE
-	'', -- Name_Lang_enCN
-	'', -- Name_Lang_zhCN
-	'', -- Name_Lang_enTW
-	'', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Unwavering Will', -- Name_Lang_enUS
+	'Unwavering Will', -- Name_Lang_enGB
+	'Unwavering Will', -- Name_Lang_koKR
+	'Volonté inébranlable', -- Name_Lang_frFR
+	'Unerschütterlicher Wille', -- Name_Lang_deDE
+	'Unwavering Will', -- Name_Lang_enCN
+	'坚定意志', -- Name_Lang_zhCN
+	'Unwavering Will', -- Name_Lang_enTW
+	'堅定意志', -- Name_Lang_zhTW
+	'Voluntad inquebrantable', -- Name_Lang_esES
+	'Voluntad inquebrantable', -- Name_Lang_esMX
+	'Непоколебимая воля', -- Name_Lang_ruRU
+	'Unwavering Will', -- Name_Lang_ptPT
+	'Unwavering Will', -- Name_Lang_ptBR
+	'Unwavering Will', -- Name_Lang_itIT
+	'Unwavering Will', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
 	'Racial', -- NameSubtext_Lang_enUS
-	'', -- NameSubtext_Lang_enGB
-	'', -- NameSubtext_Lang_koKR
-	'', -- NameSubtext_Lang_frFR
-	'', -- NameSubtext_Lang_deDE
-	'', -- NameSubtext_Lang_enCN
-	'', -- NameSubtext_Lang_zhCN
-	'', -- NameSubtext_Lang_enTW
-	'', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial Passive', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial Passive', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial Passive', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial Passive', -- NameSubtext_Lang_ptPT
+	'Racial Passive', -- NameSubtext_Lang_ptBR
+	'Racial Passive', -- NameSubtext_Lang_itIT
+	'Racial Passive', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Focus your mind in quiet meditation,  generating 20 runic power over $d.', -- Description_Lang_enUS
-	'', -- Description_Lang_enGB
-	'', -- Description_Lang_koKR
-	'', -- Description_Lang_frFR
-	'', -- Description_Lang_deDE
-	'', -- Description_Lang_enCN
-	'', -- Description_Lang_zhCN
-	'', -- Description_Lang_enTW
-	'', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enUS
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enGB
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_koKR
+	'Votre esprit indomptable réduit davantage la durée des effets d''étourdissement.', -- Description_Lang_frFR
+	'Euer unbeugsamer Geist verringert zusätzlich die Dauer von Betäubungseffekten.', -- Description_Lang_deDE
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enCN
+	'你不屈的意志进一步缩短昏迷效果的持续时间。', -- Description_Lang_zhCN
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enTW
+	'你不屈的意志進一步縮短昏迷效果的持續時間。', -- Description_Lang_zhTW
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esES
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esMX
+	'Ваш несгибаемый дух дополнительно сокращает длительность эффектов оглушения.', -- Description_Lang_ruRU
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptPT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptBR
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_itIT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
-	'Meditating,  generating runic power.', -- AuraDescription_Lang_enUS
+	'', -- AuraDescription_Lang_enUS
 	'', -- AuraDescription_Lang_enGB
 	'', -- AuraDescription_Lang_koKR
 	'', -- AuraDescription_Lang_frFR
@@ -8913,56 +8913,56 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	1814, -- SpellIconID
 	0, -- ActiveIconID
 	0, -- SpellPriority
-	'Bow Specialization', -- Name_Lang_enUS
-	'활류 전문화', -- Name_Lang_enGB
-	'Spécialisation Arc', -- Name_Lang_koKR
-	'Bogen-Spezialisierung', -- Name_Lang_frFR
-	'弓专精', -- Name_Lang_deDE
-	'弓箭專精', -- Name_Lang_enCN
-	'Especialización en arcos', -- Name_Lang_zhCN
-	'Especialización en arcos', -- Name_Lang_enTW
-	'Специализация на владении луками', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Unwavering Will', -- Name_Lang_enUS
+	'Unwavering Will', -- Name_Lang_enGB
+	'Unwavering Will', -- Name_Lang_koKR
+	'Volonté inébranlable', -- Name_Lang_frFR
+	'Unerschütterlicher Wille', -- Name_Lang_deDE
+	'Unwavering Will', -- Name_Lang_enCN
+	'坚定意志', -- Name_Lang_zhCN
+	'Unwavering Will', -- Name_Lang_enTW
+	'堅定意志', -- Name_Lang_zhTW
+	'Voluntad inquebrantable', -- Name_Lang_esES
+	'Voluntad inquebrantable', -- Name_Lang_esMX
+	'Непоколебимая воля', -- Name_Lang_ruRU
+	'Unwavering Will', -- Name_Lang_ptPT
+	'Unwavering Will', -- Name_Lang_ptBR
+	'Unwavering Will', -- Name_Lang_itIT
+	'Unwavering Will', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
-	'Racial Passive', -- NameSubtext_Lang_enUS
-	'종족 지속효과', -- NameSubtext_Lang_enGB
-	'Raciale passive', -- NameSubtext_Lang_koKR
-	'Volk passiv', -- NameSubtext_Lang_frFR
-	'被动种族特长', -- NameSubtext_Lang_deDE
-	'種族特長', -- NameSubtext_Lang_enCN
-	'Pasivo racial', -- NameSubtext_Lang_zhCN
-	'Pasivo racial', -- NameSubtext_Lang_enTW
-	'Расовая, пассивная', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enUS
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial Passive', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial Passive', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial Passive', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial Passive', -- NameSubtext_Lang_ptPT
+	'Racial Passive', -- NameSubtext_Lang_ptBR
+	'Racial Passive', -- NameSubtext_Lang_itIT
+	'Racial Passive', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Your chance to critically hit with Bows is increased by $s1%.', -- Description_Lang_enUS
-	'활로 치명타를 적중시킬 확률이 $s1%만큼 증가합니다.', -- Description_Lang_enGB
-	'Vos chances de réussir un coup critique avec les Arcs sont augmentées de $s1%.', -- Description_Lang_koKR
-	'Eure Chance, mit Bögen einen kritischen Treffer zu erzielen, wird um $s1% erhöht.', -- Description_Lang_frFR
-	'弓类武器的爆击几率提高$s1%。', -- Description_Lang_deDE
-	'使弓類武器攻擊的致命一擊機率提高$s1%。', -- Description_Lang_enCN
-	'Aumenta tu probabilidad de asestar un golpe crítico con arcos un $s1%.', -- Description_Lang_zhCN
-	'Aumenta tu probabilidad de asestar un golpe crítico con arcos un $s1%.', -- Description_Lang_enTW
-	'Увеличение вероятности нанесения критического урона при использовании луков на $s1%.', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enUS
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enGB
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_koKR
+	'Votre esprit indomptable réduit davantage la durée des effets d''étourdissement.', -- Description_Lang_frFR
+	'Euer unbeugsamer Geist verringert zusätzlich die Dauer von Betäubungseffekten.', -- Description_Lang_deDE
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enCN
+	'你不屈的意志进一步缩短昏迷效果的持续时间。', -- Description_Lang_zhCN
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enTW
+	'你不屈的意志進一步縮短昏迷效果的持續時間。', -- Description_Lang_zhTW
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esES
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esMX
+	'Ваш несгибаемый дух дополнительно сокращает длительность эффектов оглушения.', -- Description_Lang_ruRU
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptPT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptBR
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_itIT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
 	'', -- AuraDescription_Lang_enUS
 	'', -- AuraDescription_Lang_enGB
@@ -9149,56 +9149,56 @@ REPLACE INTO `spell_dbc` (`ID`, `Category`, `DispelType`, `Mechanic`, `Attribute
 	1901, -- SpellIconID
 	0, -- ActiveIconID
 	0, -- SpellPriority
-	'Enchanting Specialization', -- Name_Lang_enUS
-	'비전 친화', -- Name_Lang_enGB
-	'', -- Name_Lang_koKR
-	'', -- Name_Lang_frFR
-	'', -- Name_Lang_deDE
-	'', -- Name_Lang_enCN
-	'', -- Name_Lang_zhCN
-	'', -- Name_Lang_enTW
-	'', -- Name_Lang_zhTW
-	'', -- Name_Lang_esES
-	'', -- Name_Lang_esMX
-	'', -- Name_Lang_ruRU
-	'', -- Name_Lang_ptPT
-	'', -- Name_Lang_ptBR
-	'', -- Name_Lang_itIT
-	'', -- Name_Lang_Unk
+	'Unwavering Will', -- Name_Lang_enUS
+	'Unwavering Will', -- Name_Lang_enGB
+	'Unwavering Will', -- Name_Lang_koKR
+	'Volonté inébranlable', -- Name_Lang_frFR
+	'Unerschütterlicher Wille', -- Name_Lang_deDE
+	'Unwavering Will', -- Name_Lang_enCN
+	'坚定意志', -- Name_Lang_zhCN
+	'Unwavering Will', -- Name_Lang_enTW
+	'堅定意志', -- Name_Lang_zhTW
+	'Voluntad inquebrantable', -- Name_Lang_esES
+	'Voluntad inquebrantable', -- Name_Lang_esMX
+	'Непоколебимая воля', -- Name_Lang_ruRU
+	'Unwavering Will', -- Name_Lang_ptPT
+	'Unwavering Will', -- Name_Lang_ptBR
+	'Unwavering Will', -- Name_Lang_itIT
+	'Unwavering Will', -- Name_Lang_Unk
 	16712190, -- Name_Lang_Mask
-	'Racial Passive', -- NameSubtext_Lang_enUS
-	'종족 지속효과', -- NameSubtext_Lang_enGB
-	'Raciale passive', -- NameSubtext_Lang_koKR
-	'Volk Passiv', -- NameSubtext_Lang_frFR
-	'被动种族特长', -- NameSubtext_Lang_deDE
-	'種族特長', -- NameSubtext_Lang_enCN
-	'Pasivo racial', -- NameSubtext_Lang_zhCN
-	'Pasivo racial', -- NameSubtext_Lang_enTW
-	'Расовая пассивная', -- NameSubtext_Lang_zhTW
-	'', -- NameSubtext_Lang_esES
-	'', -- NameSubtext_Lang_esMX
-	'', -- NameSubtext_Lang_ruRU
-	'', -- NameSubtext_Lang_ptPT
-	'', -- NameSubtext_Lang_ptBR
-	'', -- NameSubtext_Lang_itIT
-	'', -- NameSubtext_Lang_Unk
+	'Racial', -- NameSubtext_Lang_enUS
+	'Racial', -- NameSubtext_Lang_enGB
+	'Racial Passive', -- NameSubtext_Lang_koKR
+	'Racial', -- NameSubtext_Lang_frFR
+	'Rassenfähigkeit', -- NameSubtext_Lang_deDE
+	'Racial Passive', -- NameSubtext_Lang_enCN
+	'种族特长', -- NameSubtext_Lang_zhCN
+	'Racial Passive', -- NameSubtext_Lang_enTW
+	'種族特長', -- NameSubtext_Lang_zhTW
+	'Racial', -- NameSubtext_Lang_esES
+	'Racial', -- NameSubtext_Lang_esMX
+	'Расовая способность', -- NameSubtext_Lang_ruRU
+	'Racial Passive', -- NameSubtext_Lang_ptPT
+	'Racial Passive', -- NameSubtext_Lang_ptBR
+	'Racial Passive', -- NameSubtext_Lang_itIT
+	'Racial Passive', -- NameSubtext_Lang_Unk
 	16712190, -- NameSubtext_Lang_Mask
-	'Enchanting skill increased by $s1.', -- Description_Lang_enUS
-	'마법부여 숙련도가 $s1만큼 증가합니다.', -- Description_Lang_enGB
-	'Compétence en Enchantement augmentée de $s1.', -- Description_Lang_koKR
-	'Fertigkeit in der Verzauberkunst um $s1 erhöht.', -- Description_Lang_frFR
-	'附魔技能提高$s1点。', -- Description_Lang_deDE
-	'附魔技能提高$s1點。', -- Description_Lang_enCN
-	'Habilidad de encantamiento aumentada $s1 p.', -- Description_Lang_zhCN
-	'Habilidad de encantamiento aumentada $s1 p.', -- Description_Lang_enTW
-	'Навык в профессии ""Наложение чар"" повышен на $s1.', -- Description_Lang_zhTW
-	'', -- Description_Lang_esES
-	'', -- Description_Lang_esMX
-	'', -- Description_Lang_ruRU
-	'', -- Description_Lang_ptPT
-	'', -- Description_Lang_ptBR
-	'', -- Description_Lang_itIT
-	'', -- Description_Lang_Unk
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enUS
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enGB
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_koKR
+	'Votre esprit indomptable réduit davantage la durée des effets d''étourdissement.', -- Description_Lang_frFR
+	'Euer unbeugsamer Geist verringert zusätzlich die Dauer von Betäubungseffekten.', -- Description_Lang_deDE
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enCN
+	'你不屈的意志进一步缩短昏迷效果的持续时间。', -- Description_Lang_zhCN
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_enTW
+	'你不屈的意志進一步縮短昏迷效果的持續時間。', -- Description_Lang_zhTW
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esES
+	'Tu espíritu indomable reduce aún más la duración de los efectos de aturdimiento.', -- Description_Lang_esMX
+	'Ваш несгибаемый дух дополнительно сокращает длительность эффектов оглушения.', -- Description_Lang_ruRU
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptPT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_ptBR
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_itIT
+	'Your unbroken spirit additionally reduces the duration of Stun effects.', -- Description_Lang_Unk
 	16712190, -- Description_Lang_Mask
 	'', -- AuraDescription_Lang_enUS
 	'', -- AuraDescription_Lang_enGB
