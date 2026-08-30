@@ -6,7 +6,29 @@ MAX_RACES = 14;
 -- Keep this in CharacterCreate.lua. The stock client loads its own localized
 -- GlueStrings.lua first; patch-A intentionally does not override that file.
 -- Only Baercraft custom-race strings are supplied here at runtime.
-local BAERCRAFT_LOCALE = GetLocale and GetLocale() or "enUS";
+local function BaercraftDetectLocale()
+    local locale;
+
+    -- GetLocale() is the normal game API, but some 3.3.5a GlueXML builds
+    -- expose locale information more reliably through the locale CVar.
+    if ( GetLocale ) then
+        locale = GetLocale();
+    end
+    if ( (not locale or locale == "" or locale == "enUS") and GetCVar ) then
+        local cvarLocale = GetCVar("locale");
+        if ( cvarLocale and cvarLocale ~= "" ) then
+            locale = cvarLocale;
+        end
+    end
+
+    if ( locale == "enGB" ) then
+        locale = "enUS";
+    end
+
+    return locale or "enUS";
+end
+
+local BAERCRAFT_LOCALE = BaercraftDetectLocale();
 local BAERCRAFT_CUSTOM_TEXT = {
     enUS = {
         ABILITY_INFO_MAGHAR1 = "- Attack power and spell damage increased.",

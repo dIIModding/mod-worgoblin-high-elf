@@ -39,3 +39,9 @@ The maintained patch includes the custom taxi route. To remove only that route, 
 
 ## Locale UI
 Do not add a replacement `Interface/GlueXML/GlueStrings.lua` to patch-A. The client must load its own locale-specific GlueStrings so stock buttons and dialogs remain in the selected client language.
+
+## Locale-specific CharacterCreate overlay
+For non-enUS clients, the locale MPQ can override the common patch-A GlueXML.
+Use the matching source under `data/Optional/Locale-Patches/` and pack it as
+`Data/<locale>/patch-<locale>-4.MPQ`. It contains only `CharacterCreate.lua` and
+does not replace `GlueStrings.lua`.

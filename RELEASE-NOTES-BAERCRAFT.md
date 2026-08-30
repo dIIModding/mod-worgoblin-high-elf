@@ -139,3 +139,7 @@ Current AzerothCore does not include `spell_learn_spell` in the standard world d
 - Added optional `mod-starter-guild` compatibility patch for first-login guild assignment.
 - Retained Barber Shop compatibility: Worgen -> Human, High Elf -> Blood Elf, Maghar -> Orc; Goblin keeps its own barber data.
 - Invalid barber styles are rejected instead of being applied.
+
+### deDE CharacterCreate locale detection fix
+
+CharacterCreate custom-race text now detects the client locale through both `GetLocale()` and the Glue `locale` CVar. This prevents German clients from incorrectly falling back to the English custom-race descriptions when the Glue environment reports the locale inconsistently.
